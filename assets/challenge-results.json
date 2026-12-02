@@ -1,0 +1,96 @@
+{
+  "source": "report/main.tex, challenge test results",
+  "rows": [
+    {
+      "method": "HYU-OASIS",
+      "temporal": 38.5,
+      "track": 52.63,
+      "timestamp": 74.32,
+      "log": 77.12
+    },
+    {
+      "method": "MISI",
+      "temporal": 36.38,
+      "track": 49.32,
+      "timestamp": 77.21,
+      "log": 76.26
+    },
+    {
+      "method": "Zelos-Agent-Driving",
+      "temporal": 33.45,
+      "track": 45.23,
+      "timestamp": 72.45,
+      "log": 73.66
+    },
+    {
+      "method": "Lilly",
+      "temporal": 32.51,
+      "track": 42.06,
+      "timestamp": 71.93,
+      "log": 73.11
+    },
+    {
+      "method": "DataClaw",
+      "temporal": 31.4,
+      "track": 44.4,
+      "timestamp": 74.05,
+      "log": 79.1
+    },
+    {
+      "method": "Predicate",
+      "temporal": 31.09,
+      "track": 40.85,
+      "timestamp": 72.25,
+      "log": 70.17
+    },
+    {
+      "method": "blackTea",
+      "temporal": 30.87,
+      "track": 41.98,
+      "timestamp": 72.39,
+      "log": 75.23
+    },
+    {
+      "method": "lazydogs",
+      "temporal": 30.79,
+      "track": 42.12,
+      "timestamp": 71.44,
+      "log": 73.73
+    },
+    {
+      "method": "badr",
+      "temporal": 30.62,
+      "track": 41.17,
+      "timestamp": 70.88,
+      "log": 71.93
+    },
+    {
+      "method": "MICTeam",
+      "temporal": 27.91,
+      "track": 37.88,
+      "timestamp": 69.65,
+      "log": 69.32
+    },
+    {
+      "method": "RefProg (baseline)",
+      "temporal": 26.27,
+      "track": 36.18,
+      "timestamp": 68.07,
+      "log": 70.46
+    },
+    {
+      "method": "SM-Agent (baseline)",
+      "temporal": 23.25,
+      "track": 31.15,
+      "timestamp": 66.95,
+      "log": 67.66
+    },
+    {
+      "method": "Argonaut",
+      "temporal": 37.04,
+      "track": 55.11,
+      "timestamp": 75.5,
+      "log": 80.75
+    }
+  ]
+}

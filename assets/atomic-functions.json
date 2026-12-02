@@ -1,0 +1,257 @@
+[
+  {
+    "id": "motion",
+    "label": "Actor motion",
+    "functions": [
+      {
+        "name": "mobile",
+        "label": "mobile",
+        "description": "An actor is moving.",
+        "inputs": "Actor track and speed limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "acceleration",
+        "label": "acceleration",
+        "description": "An actor is speeding up.",
+        "inputs": "Actor track and an acceleration threshold.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "braking",
+        "label": "braking",
+        "description": "An actor is slowing down.",
+        "inputs": "Actor track and a braking threshold.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "turning_left",
+        "label": "turning left",
+        "description": "An actor is turning left.",
+        "inputs": "Actor track, intersection map, and a turn-angle threshold.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "turning_right",
+        "label": "turning right",
+        "description": "An actor is turning right.",
+        "inputs": "Actor track, intersection map, and a turn-angle threshold.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "u_turn",
+        "label": "u turn",
+        "description": "An actor makes a U-turn.",
+        "inputs": "Actor track and turn thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "left_lane_change",
+        "label": "left lane change",
+        "description": "An actor changes lanes to the left.",
+        "inputs": "Actor track and movement thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "right_lane_change",
+        "label": "right lane change",
+        "description": "An actor changes lanes to the right.",
+        "inputs": "Actor track and movement thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "nudge_left",
+        "label": "nudge left",
+        "description": "An actor makes a small move to the left.",
+        "inputs": "Actor track and movement thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "nudge_right",
+        "label": "nudge right",
+        "description": "An actor makes a small move to the right.",
+        "inputs": "Actor track and movement thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "stopped",
+        "label": "stopped",
+        "description": "An actor is stopped.",
+        "inputs": "Actor track and a stop-speed threshold.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "parked",
+        "label": "parked",
+        "description": "An actor remains stationary over time.",
+        "inputs": "Actor track and a displacement limit.",
+        "output": "True or false for the supplied time window."
+      }
+    ]
+  },
+  {
+    "id": "map",
+    "label": "Map context",
+    "functions": [
+      {
+        "name": "near_intersection",
+        "label": "near intersection",
+        "description": "An actor is near an intersection.",
+        "inputs": "Actor track, intersection map, and a distance limit.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "at_crosswalk",
+        "label": "at crosswalk",
+        "description": "An actor is at a crosswalk.",
+        "inputs": "Actor track and crosswalk map.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "near_crosswalk",
+        "label": "near crosswalk",
+        "description": "An actor is near a crosswalk.",
+        "inputs": "Actor track, crosswalk map, and a distance limit.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "on_intersection",
+        "label": "on intersection",
+        "description": "An actor is in an intersection.",
+        "inputs": "Actor track and intersection map.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "in_bike_lane",
+        "label": "in bike lane",
+        "description": "An actor is in a bike lane.",
+        "inputs": "Actor track and bike-lane map.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "in_bus_lane",
+        "label": "in bus lane",
+        "description": "An actor is in a bus lane.",
+        "inputs": "Actor track and bus-lane map.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "in_vehicle_lane",
+        "label": "in vehicle lane",
+        "description": "An actor is in a vehicle lane.",
+        "inputs": "Actor track and vehicle-lane map.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "on_road",
+        "label": "on road",
+        "description": "An actor is on the road.",
+        "inputs": "Actor track and drivable-road map.",
+        "output": "A list of matching timestamps."
+      }
+    ]
+  },
+  {
+    "id": "position",
+    "label": "Spatial relations",
+    "functions": [
+      {
+        "name": "same_lane",
+        "label": "same lane",
+        "description": "Two actors are in the same lane.",
+        "inputs": "Two actor tracks, road and intersection maps, and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "in_front_of",
+        "label": "in front of",
+        "description": "One actor is ahead of another.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "behind",
+        "label": "behind",
+        "description": "One actor is behind another.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "second_in_front_of",
+        "label": "second in front of",
+        "description": "An actor is second ahead of a reference actor.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "second_behind",
+        "label": "second behind",
+        "description": "An actor is second behind a reference actor.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "on_left",
+        "label": "on left",
+        "description": "One actor is to the left of another.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "on_right",
+        "label": "on right",
+        "description": "One actor is to the right of another.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      },
+      {
+        "name": "in_range",
+        "label": "in range",
+        "description": "Two actors are within a specified distance range.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "A list of matching timestamps."
+      }
+    ]
+  },
+  {
+    "id": "interaction",
+    "label": "Interactions",
+    "functions": [
+      {
+        "name": "approaching",
+        "label": "approaching",
+        "description": "One actor is getting closer to another.",
+        "inputs": "Two actor tracks and a closing-distance threshold.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "overtake_on_left",
+        "label": "overtake on left",
+        "description": "One actor overtakes another on the left.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "overtake_on_right",
+        "label": "overtake on right",
+        "description": "One actor overtakes another on the right.",
+        "inputs": "Two actor tracks and distance limits.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "opposite_direction",
+        "label": "opposite direction",
+        "description": "Two actors are moving in opposite directions.",
+        "inputs": "Two actor tracks and motion thresholds.",
+        "output": "True or false for the supplied time window."
+      },
+      {
+        "name": "post_encroachment",
+        "label": "post encroachment",
+        "description": "Two actors pass through the same area in quick succession.",
+        "inputs": "Two actor tracks and time-gap, proximity, and direction thresholds.",
+        "output": "True or false for the supplied time window."
+      }
+    ]
+  }
+]

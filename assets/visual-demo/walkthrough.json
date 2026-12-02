@@ -1,0 +1,75 @@
+{
+  "query": "construction cone indicating damage to road",
+  "log_id": "d3ca0450-2167-38fb-b34b-449741cb38f3",
+  "plan": {
+    "prompt": "construction cone indicating damage to road",
+    "split": "val",
+    "processing_method": "all_cameras",
+    "referred_actor": {
+      "category": "CONSTRUCTION_CONE"
+    }
+  },
+  "window_index": 7,
+  "window_start_s": 7,
+  "window_end_s": 12,
+  "log_duration_s": 15,
+  "window": {
+    "first_timestamp_ns": "315968249249927222",
+    "last_timestamp_ns": "315968254049927210",
+    "cameras": [
+      "ring_front_center",
+      "ring_front_left",
+      "ring_front_right",
+      "ring_side_left",
+      "ring_side_right",
+      "ring_rear_left",
+      "ring_rear_right"
+    ],
+    "camera_answers": {
+      "ring_front_center": "yes",
+      "ring_front_left": "no",
+      "ring_front_right": "yes",
+      "ring_side_left": "no",
+      "ring_side_right": "yes",
+      "ring_rear_left": "no",
+      "ring_rear_right": "no"
+    },
+    "answer": "yes"
+  },
+  "center_timestamp_ns": "315968251649927217",
+  "selection": {
+    "track_ts": "315968251759996000",
+    "candidates": {
+      "1": "34308",
+      "2": "28008"
+    },
+    "selected": [
+      1,
+      2
+    ],
+    "raw": "1, 2"
+  },
+  "candidates": [
+    {
+      "track_uuid": "34308",
+      "category": "CONSTRUCTION_CONE",
+      "x": 690,
+      "y": 569,
+      "range_m": 15
+    },
+    {
+      "track_uuid": "28008",
+      "category": "CONSTRUCTION_CONE",
+      "x": 703,
+      "y": 558,
+      "range_m": 15
+    }
+  ],
+  "provenance": {
+    "plan": "visual_query.json",
+    "detection": "results/val/gemini_3_8_flash/vlm_summary.json",
+    "selection": "results/val/gemini_3_8_flash/select_summary.json",
+    "model_inputs": "Video detection: 25 frames at 5 fps. Actor selection: unmodified center frame and text candidates.",
+    "rendering": "Selected retained track boxes interpolated between observations; overlay is for presentation. Road-detail videos crop the full camera frame to x=300:1500, y=800:1600. No boxes shown where tracks are unavailable."
+  }
+}

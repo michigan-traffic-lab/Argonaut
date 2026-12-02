@@ -1,0 +1,10 @@
+{
+  "source": "report/main.tex, visual reasoning model comparisons",
+  "models": [
+    {"name":"Gemini-3.8-Flash","color":"#205a91","temporal":35.06,"track":46.98,"timestamp":75.26,"log":76.64},
+    {"name":"Claude-Sonnet-5.5","color":"#b76a38","temporal":32.82,"track":45.44,"timestamp":74.70,"log":77.23},
+    {"name":"GPT-6-Sol","color":"#398571","temporal":32.66,"track":44.63,"timestamp":72.77,"log":73.96},
+    {"name":"Qwen3.5-4B","color":"#8064a5","temporal":30.25,"track":39.82,"timestamp":70.12,"log":69.20},
+    {"name":"Qwen3.5-27B","color":"#bf9142","temporal":29.41,"track":39.80,"timestamp":71.26,"log":73.96}
+  ]
+}
