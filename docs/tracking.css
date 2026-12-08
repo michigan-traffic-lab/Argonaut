@@ -1,0 +1,24 @@
+.tracking-section { padding-top: 42px; padding-bottom: 22px; }
+.tracking-comparison { border: 1px solid #d6dfe7; border-radius: 10px; overflow: hidden; }
+.tracking-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: #dce4eb; }
+.tracking-pair figure { margin: 0; min-width: 0; background: #f8fafc; }
+.tracking-pair figcaption { padding: 18px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tracking-pair strong { font-size: 20px; color: #234866; }
+.tracking-pair figcaption span { font-size: 13px; color: #647587; }
+.tracking-pair video { display: block; width: 100%; aspect-ratio: 4/3; background: #132637; }
+.tracking-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 14px 20px; font-size: 13px; color: #526679; }
+.tracking-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.tracking-legend i { display: inline-block; height: 9px; width: 9px; border-radius: 2px; }
+.vehicle-key { background: #41a6e1; }.pedestrian-key { background: #f5a238; }.other-key { background: #be80d0; }
+.tracking-legend .tracking-sync { margin-left: auto; font-size: 12px; }
+.tracking-intro { max-width: 880px; margin: 26px auto 20px; font-size: 17px; line-height: 1.75; }
+.tracking-intro h3 { margin: 0 0 10px; font-size: 20px; }.tracking-intro p { margin: 0 0 10px; }
+#tracking-clock { white-space: nowrap; }
+@media(max-width:700px) { .tracking-pair { grid-template-columns: 1fr; } .tracking-pair figcaption { padding: 14px 16px; }.tracking-legend .tracking-sync { margin-left: 0; }.tracking-intro { font-size: 16px; } }
+.tracking-view-tabs { display: flex; gap: 8px; padding: 14px 18px; background: #fff; border-bottom: 1px solid #dce4eb; }
+.tracking-view-tabs button { padding: 7px 14px; font-size: 15px; border: 1px solid #ccd9e5; border-radius: 5px; color: #315f85; background: white; }
+.tracking-view-tabs button[aria-pressed="true"] { background: #205a91; color: #fff; border-color: #205a91; }
+.tracking-bev-pair { border-top: 1px solid #dce4eb; }
+.tracking-bev-pair video { aspect-ratio: 1; max-height: 420px; object-fit: contain; background: #fafafa; }
+.ego-key { background: #f03737; }
+@media(max-width:700px) { .tracking-view-tabs { padding: 12px; gap: 6px; }.tracking-view-tabs button { padding: 7px 9px; font-size: 14px; }.tracking-bev-pair strong { font-size: 18px; }.tracking-bev-pair figcaption span { font-size: 12px; } }

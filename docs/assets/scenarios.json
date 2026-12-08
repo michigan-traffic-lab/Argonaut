@@ -1,0 +1,512 @@
+{
+  "symbolic": [
+    {
+      "id": "turn_left_bev_yes",
+      "short": "Vehicle turning left",
+      "query": "passenger vehicle turning left at intersection",
+      "cues": [
+        "Vehicle track",
+        "Left-turn motion",
+        "Intersection map"
+      ],
+      "evidence": "Combines leftward trajectory rotation with HD map intersection overlap on passenger-car tracks, verified in BEV.",
+      "referredActor": "Vehicle",
+      "relatedActor": null,
+      "camera": "front camera",
+      "video": "assets/demo/turn_left_cam.mp4",
+      "poster": "assets/demo/turn_left_cam.jpg",
+      "hasBevPair": true,
+      "bevLegend": [
+        [
+          "cyan",
+          "Candidate vehicle"
+        ],
+        [
+          "purple",
+          "Ego vehicle (masked)"
+        ],
+        [
+          "gray",
+          "Context actors (masked)"
+        ]
+      ],
+      "bevVerdict": "ANSWER: YES",
+      "bevRejected": false,
+      "bevDuration": 7.0,
+      "bevFull": "assets/demo/turn_left_bev.mp4",
+      "bevFullPoster": "assets/demo/turn_left_bev.jpg",
+      "bevMasked": "assets/demo/turn_left_bev_masked.mp4",
+      "bevMaskedPoster": "assets/demo/turn_left_bev_masked.jpg",
+      "bevResponse": "Based on the video, a bright cyan-blue vehicle (representing a passenger vehicle) starts on the left road, enters the intersection, and performs a left turn to proceed up the top-left road. Therefore, the video supports the queried scenario.",
+      "bevNote": "Masks out the ego vehicle and surrounding traffic, isolating the candidate vehicle on the HD map.",
+      "execSummary": "Matched vehicle track 21963 across 14 front-camera timestamps (7.00 s).",
+      "planRows": [
+        [
+          "Referred actor",
+          "VEHICLE"
+        ],
+        [
+          "Unary constraints",
+          "turning_left AND on_intersection"
+        ],
+        [
+          "BEV verification",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "id": "stop_sign_bev_no",
+      "short": "Vehicle at stop sign",
+      "query": "active vehicle at stop sign",
+      "cues": [
+        "Vehicle track",
+        "Stop-sign range",
+        "Lane topology"
+      ],
+      "evidence": "Pairs tracked vehicles and 3D stop signs by range, using BEV map verification to confirm which lane the sign regulates.",
+      "referredActor": "Vehicle",
+      "relatedActor": "Stop sign",
+      "camera": "front camera",
+      "video": "assets/demo/stop_sign_cam.mp4",
+      "poster": "assets/demo/stop_sign_cam.jpg",
+      "hasBevPair": true,
+      "bevLegend": [
+        [
+          "cyan",
+          "Candidate vehicle"
+        ],
+        [
+          "red",
+          "Stop sign"
+        ],
+        [
+          "purple",
+          "Ego vehicle (masked)"
+        ],
+        [
+          "gray",
+          "Context actors (masked)"
+        ]
+      ],
+      "bevVerdict": "ANSWER: NO",
+      "bevRejected": true,
+      "bevDuration": 5.5,
+      "bevFull": "assets/demo/stop_sign_bev.mp4",
+      "bevFullPoster": "assets/demo/stop_sign_bev.jpg",
+      "bevMasked": "assets/demo/stop_sign_bev_masked.mp4",
+      "bevMaskedPoster": "assets/demo/stop_sign_bev_masked.jpg",
+      "bevResponse": "Based on the bird's-eye-view video, there is one active vehicle (cyan-blue rectangle) traveling from left to right along the main road. The stop sign (red circle) is positioned at the intersection to control traffic coming from the perpendicular road. The active vehicle is not on the lane controlled by the stop sign, does not stop, and is not subject to the stop sign's regulation.",
+      "bevNote": "Masks out the ego vehicle and surrounding traffic, isolating the candidate vehicle, stop sign, and HD map.",
+      "execSummary": "Matched vehicle track 35563 (in_range of STOP_SIGN) across 12 timestamps (5.50 s).",
+      "planRows": [
+        [
+          "Referred actor",
+          "VEHICLE"
+        ],
+        [
+          "Related actor",
+          "STOP_SIGN"
+        ],
+        [
+          "Relation",
+          "in_range"
+        ],
+        [
+          "BEV verification",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "id": "jaywalking",
+      "short": "Jaywalking pedestrians",
+      "query": "multiple people jaywalking in front of the ego vehicle",
+      "cues": [
+        "Pedestrians (≥ 2)",
+        "Road & crosswalk",
+        "Ahead of ego"
+      ],
+      "evidence": "Composes pedestrian count (at least two), on-road placement outside mapped crosswalks, and forward position relative to ego.",
+      "referredActor": "Pedestrian (≥ 2)",
+      "relatedActor": "Ego vehicle",
+      "camera": "front camera",
+      "video": "assets/demo/matches.mp4",
+      "poster": "assets/demo/matches.jpg",
+      "hasBevPair": true,
+      "bevLegend": [
+        [
+          "green",
+          "Candidate pedestrians"
+        ],
+        [
+          "purple",
+          "Ego vehicle"
+        ],
+        [
+          "gray",
+          "Context actors (masked)"
+        ]
+      ],
+      "bevVerdict": "ANSWER: YES",
+      "bevRejected": false,
+      "bevDuration": 5.0,
+      "bevFull": "assets/demo/bev.mp4",
+      "bevFullPoster": "assets/demo/bev.jpg",
+      "bevMasked": "assets/demo/bev-masked.mp4",
+      "bevMaskedPoster": "assets/demo/bev-masked.jpg",
+      "bevResponse": "Multiple pedestrians (green circles) cross the two-lane roadway ahead of the ego vehicle (purple rectangle), outside any marked crosswalk. Therefore, the video supports the queried scenario.",
+      "bevNote": "Masks out unrelated surrounding traffic, isolating the candidate pedestrians, related ego vehicle, and HD map.",
+      "execSummary": "Matched 2 pedestrian tracks (on_road AND NOT at_crosswalk, in_front_of ego) across 8 timestamps (3.50 s).",
+      "planRows": [
+        [
+          "Referred actor",
+          "PEDESTRIAN (count ≥ 2)"
+        ],
+        [
+          "Unary constraints",
+          "on_road AND NOT at_crosswalk"
+        ],
+        [
+          "Related actor",
+          "EGO_VEHICLE"
+        ],
+        [
+          "Relation",
+          "in_front_of"
+        ],
+        [
+          "BEV verification",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "id": "box_truck_braking",
+      "short": "Box truck braking",
+      "query": "box truck braking in front of ego vehicle",
+      "cues": [
+        "Box-truck track",
+        "Braking kinematics",
+        "Ahead of ego"
+      ],
+      "evidence": "Evaluates braking deceleration and stopped state on box-truck 3D trajectories positioned ahead of the ego vehicle.",
+      "referredActor": "Box truck",
+      "relatedActor": "Ego vehicle",
+      "camera": "front camera",
+      "video": "assets/examples/box_truck_braking.mp4",
+      "poster": "assets/examples/box_truck_braking.jpg",
+      "hasBevPair": false,
+      "bevNote": "BEV verification is not used for this query.",
+      "execSummary": "Matched box truck track 340 (braking OR stopped, in_front_of ego) across 13 timestamps (6.00 s).",
+      "planRows": [
+        [
+          "Referred actor",
+          "BOX_TRUCK"
+        ],
+        [
+          "Unary constraints",
+          "braking OR stopped"
+        ],
+        [
+          "Related actor",
+          "EGO_VEHICLE"
+        ],
+        [
+          "Relation",
+          "in_front_of"
+        ],
+        [
+          "BEV verification",
+          "No"
+        ]
+      ]
+    },
+    {
+      "id": "dog_near_pedestrian",
+      "short": "Dog near pedestrian",
+      "query": "dog near pedestrian",
+      "cues": [
+        "Dog & person",
+        "Pairwise range",
+        "Shared timestamps"
+      ],
+      "evidence": "Dogs and pedestrians are distinct 3D tracked classes, allowing pairwise distance to be evaluated directly at shared timestamps.",
+      "referredActor": "Dog",
+      "relatedActor": "Pedestrian",
+      "camera": "rear-left camera",
+      "video": "assets/examples/dog_near_pedestrian.mp4",
+      "poster": "assets/examples/dog_near_pedestrian.jpg",
+      "hasBevPair": false,
+      "bevNote": "BEV verification is not used for this query.",
+      "execSummary": "Matched dog track 104666 with PEDESTRIAN via in_range across 18 spans.",
+      "planRows": [
+        [
+          "Referred actor",
+          "DOG"
+        ],
+        [
+          "Related actor",
+          "PEDESTRIAN"
+        ],
+        [
+          "Relation",
+          "in_range"
+        ],
+        [
+          "BEV verification",
+          "No"
+        ]
+      ]
+    },
+    {
+      "id": "continuous_cyclists",
+      "short": "Continuous cyclists",
+      "query": "a continuous stream of cyclists",
+      "cues": [
+        "Cyclist category",
+        "Count (≥ 3)",
+        "Sustained span"
+      ],
+      "evidence": "Sustained cyclist flow is evaluated by counting concurrent moving bicycle tracks across consecutive timestamps.",
+      "referredActor": "Bicycle / bicyclist (≥ 3)",
+      "relatedActor": null,
+      "camera": "front camera",
+      "video": "assets/examples/continuous_cyclists.mp4",
+      "poster": "assets/examples/continuous_cyclists.jpg",
+      "hasBevPair": false,
+      "bevNote": "BEV verification is not used for this query.",
+      "execSummary": "Matched 33 BICYCLE / BICYCLIST tracks across 406 spans (count ≥ 3).",
+      "planRows": [
+        [
+          "Referred actor",
+          "BICYCLE / BICYCLIST (count ≥ 3)"
+        ],
+        [
+          "BEV verification",
+          "No"
+        ]
+      ]
+    }
+  ],
+  "visual": [
+    {
+      "id": "construction_cone",
+      "short": "Road-damage cones",
+      "query": "construction cone indicating damage to road",
+      "cues": [
+        "Pavement damage",
+        "Adjacent cones",
+        "Surface context"
+      ],
+      "evidence": "Cones are tracked in 3D, but potholes or broken pavement beside them are surface defects visible only on camera.",
+      "referredActor": "Construction cone",
+      "relatedActor": null,
+      "scope": "All 7 ring cameras",
+      "scopeRule": "Not anchored to the ego forward view; evaluates all seven ring cameras.",
+      "targetActors": "CONSTRUCTION_CONE",
+      "camera": "front center",
+      "rawVideo": "assets/visual-demo/input-focus.mp4",
+      "rawPoster": "assets/visual-demo/input-focus.jpg",
+      "video": "assets/visual-demo/matches-focus.mp4",
+      "poster": "assets/visual-demo/matches-focus.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        7
+      ],
+      "highlightWindow": 7,
+      "positiveCameras": [
+        "front center",
+        "front right",
+        "side right"
+      ],
+      "hasFullRingGrid": true
+    },
+    {
+      "id": "child_crossing",
+      "short": "Child holding hands",
+      "query": "child crossing street holding hands with their parent",
+      "cues": [
+        "Parent & child",
+        "Hand-holding cue",
+        "Street crossing"
+      ],
+      "evidence": "Tracker boxes group all people under a single pedestrian class; recognizing parent-child stature and hand-holding requires video.",
+      "referredActor": "Pedestrian",
+      "relatedActor": null,
+      "scope": "Front camera",
+      "scopeRule": "Anchored to the ego forward view; evaluates the front camera only.",
+      "targetActors": "PEDESTRIAN",
+      "camera": "front camera",
+      "rawVideo": "assets/examples/child_crossing_raw.mp4",
+      "rawPoster": "assets/examples/child_crossing_raw.jpg",
+      "video": "assets/examples/child_crossing.mp4",
+      "poster": "assets/examples/child_crossing.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "highlightWindow": 7,
+      "positiveCameras": [
+        "front center"
+      ],
+      "hasFullRingGrid": false
+    },
+    {
+      "id": "autonomous_vehicle",
+      "short": "Autonomous vehicle",
+      "query": "another autonomous vehicle",
+      "cues": [
+        "Roof sensor rig",
+        "Exterior markings",
+        "Hardware profile"
+      ],
+      "evidence": "3D tracks classify it only as a regular car; identifying roof-mounted LiDAR and camera sensor rigs requires visual inspection.",
+      "referredActor": "Vehicle",
+      "relatedActor": null,
+      "scope": "All 7 ring cameras",
+      "scopeRule": "Not anchored to the ego forward view; evaluates all seven ring cameras.",
+      "targetActors": "VEHICLE",
+      "camera": "front-left camera",
+      "rawVideo": "assets/examples/autonomous_vehicle_raw.mp4",
+      "rawPoster": "assets/examples/autonomous_vehicle_raw.jpg",
+      "video": "assets/examples/autonomous_vehicle.mp4",
+      "poster": "assets/examples/autonomous_vehicle.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        0,
+        1
+      ],
+      "highlightWindow": 0,
+      "positiveCameras": [
+        "front center",
+        "front left",
+        "side left",
+        "rear left"
+      ],
+      "hasFullRingGrid": false
+    },
+    {
+      "id": "building_reflection",
+      "short": "Building reflection",
+      "query": "Ego vehicle reflected in the windows of a nearby building",
+      "cues": [
+        "Glass facade",
+        "Reflected ego",
+        "Optical cue"
+      ],
+      "evidence": "Window reflections produce no 3D LiDAR tracks; recognizing the ego vehicle mirrored in building glass requires camera imagery.",
+      "referredActor": "Ego vehicle",
+      "relatedActor": null,
+      "scope": "All 7 ring cameras",
+      "scopeRule": "Not anchored to the ego forward view; evaluates all seven ring cameras.",
+      "targetActors": "EGO_VEHICLE",
+      "camera": "right-side camera",
+      "rawVideo": "assets/examples/building_reflection.mp4",
+      "rawPoster": "assets/examples/building_reflection.jpg",
+      "video": "assets/examples/building_reflection.mp4",
+      "poster": "assets/examples/building_reflection.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "highlightWindow": 4,
+      "positiveCameras": [
+        "front left",
+        "front right",
+        "side left",
+        "side right"
+      ],
+      "hasFullRingGrid": false
+    },
+    {
+      "id": "parallel_park",
+      "short": "Parallel parking",
+      "query": "vehicle reversing to parallel park",
+      "cues": [
+        "Curbside bay",
+        "Reverse maneuver",
+        "Parking alignment"
+      ],
+      "evidence": "Low-speed 3D tracks lack gear state, whereas illuminated reverse lights and backing alignment into a curbside gap are clear on camera.",
+      "referredActor": "Vehicle",
+      "relatedActor": null,
+      "scope": "All 7 ring cameras",
+      "scopeRule": "Not anchored to the ego forward view; evaluates all seven ring cameras.",
+      "targetActors": "VEHICLE",
+      "camera": "front camera",
+      "rawVideo": "assets/examples/parallel_park_raw.mp4",
+      "rawPoster": "assets/examples/parallel_park_raw.jpg",
+      "video": "assets/examples/parallel_park.mp4",
+      "poster": "assets/examples/parallel_park.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        7,
+        9
+      ],
+      "highlightWindow": 9,
+      "positiveCameras": [
+        "front center",
+        "front right"
+      ],
+      "hasFullRingGrid": false
+    },
+    {
+      "id": "road_work_crew",
+      "short": "Road work crew",
+      "query": "road work crew at a busy intersection",
+      "cues": [
+        "High-vis vests",
+        "Work-zone gear",
+        "Busy intersection"
+      ],
+      "evidence": "Tracks detect pedestrians at an intersection, but high-visibility vests, hard hats, and crew activity distinguish road workers on camera.",
+      "referredActor": "Pedestrian",
+      "relatedActor": null,
+      "scope": "All 7 ring cameras",
+      "scopeRule": "Not anchored to the ego forward view; evaluates all seven ring cameras.",
+      "targetActors": "PEDESTRIAN",
+      "camera": "front-right camera",
+      "rawVideo": "assets/examples/road_work_crew_raw.mp4",
+      "rawPoster": "assets/examples/road_work_crew_raw.jpg",
+      "video": "assets/examples/road_work_crew.mp4",
+      "poster": "assets/examples/road_work_crew.jpg",
+      "windowTotal": 11,
+      "activeWindows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "highlightWindow": 1,
+      "positiveCameras": [
+        "front center",
+        "front right",
+        "side right",
+        "rear left",
+        "rear right"
+      ],
+      "hasFullRingGrid": false
+    }
+  ]
+}

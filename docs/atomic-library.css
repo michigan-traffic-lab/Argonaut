@@ -1,0 +1,26 @@
+.atomic-library { margin: 0 0 32px; padding: 22px 0 28px; border-block: 1px solid #e1e6eb; }
+.atomic-library>h3 { font-size: 21px; margin: 0 0 8px; }.atomic-intro { font-size: 17px; color: #586775; margin-bottom: 22px; }
+.atomic-groups { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-bottom: 24px; }
+.atomic-groups button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 6px 0; font-size: 16px; color: #546575; }
+.atomic-groups button[aria-pressed="true"] { color: #205a91; border-color: #205a91; }
+.atomic-groups button span { margin-left: 5px; font-size: 13px; color: #7a8996; }
+.atomic-explorer { display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; }
+#atomic-functions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 10px; align-content: start; }
+#atomic-functions button { width: 100%; height: 100%; text-align: left; border: 0; border-radius: 2px; background: #f5f7f9; padding: 9px 11px; font-size: 15px; line-height: 1.45; color: #4d6172; }
+.atomic-definition { border-left: 1px solid #dde4eb; padding-left: 26px; }
+.atomic-definition p { font-size: 18px; line-height: 1.6; margin: 0 0 18px; }
+.atomic-definition dl { margin: 0; }
+.atomic-definition dl>div { display: grid; grid-template-columns: 60px 1fr; gap: 12px; margin-top: 12px; font-size: 16px; line-height: 1.6; }
+.atomic-definition dt { color: #697b8a; }
+.atomic-definition dd { margin: 0; color: #40576b; }
+.atomic-composition { display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; align-items: center; margin-top: 24px; padding-top: 22px; border-top: 1px solid #e5eaee; }
+.atomic-composition h4 { font-size: 19px; margin: 0 0 10px; }.atomic-composition p { font-size: 17px; color: #586775; margin-bottom: 18px; }
+.atomic-recipe { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.atomic-recipe button { border: 1px solid #d5dfe7; border-radius: 3px; background: #fff; padding: 8px 10px; font-size: 15px; color: #435b70; }
+.atomic-recipe button[aria-pressed="true"] { border-color: #205a91; color: #205a91; background: #f2f7fb; }.atomic-recipe>span { font-size: 11px; color: #7d8994; }
+.atomic-scene { display: block; width: 100%; height: auto; }
+@media(max-width:700px) { .atomic-explorer,.atomic-composition { grid-template-columns: 1fr; gap: 22px; }.atomic-groups { gap: 8px 18px; }.atomic-groups button { font-size: 15px; }#atomic-functions { grid-template-columns: repeat(2,minmax(0,1fr)); }.atomic-definition { border-left: 0; border-top: 1px solid #e5eaee; padding: 20px 0 0; }.atomic-explorer { min-height: 0; }.atomic-composition { margin-top: 24px; }.atomic-recipe { gap: 6px; } }
+#atomic-functions button[aria-pressed="true"] { background: #e6eef5; color: #205a91; box-shadow: inset 2px 0 #205a91; }
+.step-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #205a91; margin-bottom: 6px; }
+.walkthrough-bridge { margin: 28px 0 14px; }
+.walkthrough-bridge h3 { font-size: 21px; margin: 0; }

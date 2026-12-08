@@ -1,0 +1,1314 @@
+[
+ {
+  "query": "ego vehicle reflected in the windows of a nearby building",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/building_reflection.mp4",
+    "poster": "assets/examples/building_reflection.jpg",
+    "camera": "right-side camera"
+   }
+  ],
+  "evidence": "Window reflections produce no 3D LiDAR tracks; recognizing the ego vehicle mirrored in building glass requires camera imagery.",
+  "noBoxes": true
+ },
+ {
+  "query": "a continuous stream of cyclists",
+  "route": "symbolic",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/continuous_cyclists.mp4",
+    "poster": "assets/examples/continuous_cyclists.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Sustained cyclist flow is evaluated by counting concurrent moving bicycle tracks across consecutive timestamps."
+ },
+ {
+  "query": "active vehicle at stop sign",
+  "route": "symbolic",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/demo-matches/stop_sign_1.mp4",
+    "poster": "assets/demo-matches/stop_sign_1.jpg",
+    "camera": "front camera"
+   },
+   {
+    "video": "assets/demo-matches/stop_sign_2.mp4",
+    "poster": "assets/demo-matches/stop_sign_2.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Vehicles and stop signs are both tracked in 3D, with BEV map verification confirming the sign regulates the vehicle's lane."
+ },
+ {
+  "query": "another autonomous vehicle",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/autonomous_vehicle.mp4",
+    "poster": "assets/examples/autonomous_vehicle.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "3D tracks classify it only as a regular car; identifying roof-mounted LiDAR and camera sensor rigs requires visual inspection."
+ },
+ {
+  "query": "bicycle and vehicle traveling in bike lane",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bicycle_and_vehicle_traveling_in_bike_lane__2e3f2ae7.mp4",
+    "poster": "assets/demo-pool/bicycle_and_vehicle_traveling_in_bike_lane__2e3f2ae7.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Tracked bicycle and vehicle trajectories are jointly tested for motion and overlap with HD map bike-lane polygons."
+ },
+ {
+  "query": "bicycle traveling against traffic",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bicycle_traveling_against_traffic__dafe14f5.mp4",
+    "poster": "assets/demo-pool/bicycle_traveling_against_traffic__dafe14f5.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Wrong-way cycling is detected by comparing the cyclist's 3D heading and motion vector against the lane's traffic direction."
+ },
+ {
+  "query": "bicyclist riding in vehicle lane",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bicyclist_riding_in_vehicle_lane__dafe14f5.mp4",
+    "poster": "assets/demo-pool/bicyclist_riding_in_vehicle_lane__dafe14f5.jpg",
+    "camera": "rear-right camera"
+   },
+   {
+    "video": "assets/demo-pool/bicyclist_riding_in_vehicle_lane__214e388e.mp4",
+    "poster": "assets/demo-pool/bicyclist_riding_in_vehicle_lane__214e388e.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Moving bicyclist tracks are checked directly for footprint overlap with mapped vehicle-lane polygons rather than bike lanes."
+ },
+ {
+  "query": "box truck in bike lane",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/box_truck_in_bike_lane__25e5c600.mp4",
+    "poster": "assets/demo-pool/box_truck_in_bike_lane__25e5c600.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Box trucks are a distinct 3D tracked class whose footprint is tested directly against HD map bike-lane polygons."
+ },
+ {
+  "query": "bus making a turn at a stop sign",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bus_making_a_turn_at_a_stop_sign__b6500255.mp4",
+    "poster": "assets/demo-pool/bus_making_a_turn_at_a_stop_sign__b6500255.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Combines accumulated turn angle on tracked bus trajectories with spatial proximity to a tracked 3D stop sign."
+ },
+ {
+  "query": "bus making right turn",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bus_making_right_turn__b6500255.mp4",
+    "poster": "assets/demo-pool/bus_making_right_turn__b6500255.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Rightward heading rotation across an intersection polygon is computed directly from tracked 3D bus trajectories."
+ },
+ {
+  "query": "bus passing ego vehicle on the right",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bus_passing_ego_vehicle_on_the_right__bd90cd1a.mp4",
+    "poster": "assets/demo-pool/bus_passing_ego_vehicle_on_the_right__bd90cd1a.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Right-side overtaking is resolved from longitudinal closing motion and rightward lateral offset between the bus and ego tracks."
+ },
+ {
+  "query": "bus signaling to merge in front of the ego vehicle",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bus_signaling_to_merge_in_front_of_the_ego_vehic__6aaf5b08.mp4",
+    "poster": "assets/demo-pool/bus_signaling_to_merge_in_front_of_the_ego_vehic__6aaf5b08.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Tracks capture the bus's position ahead of ego, but a flashing turn-signal indicator before merging is visible only in video."
+ },
+ {
+  "query": "bus with multiple pedestrians waiting on the right side",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/bus_with_multiple_pedestrians_waiting_on_the_rig__c8ec7be0.mp4",
+    "poster": "assets/demo-pool/bus_with_multiple_pedestrians_waiting_on_the_rig__c8ec7be0.jpg",
+    "camera": "rear-left camera"
+   },
+   {
+    "video": "assets/demo-pool/bus_with_multiple_pedestrians_waiting_on_the_rig__b19f3c1a.mp4",
+    "poster": "assets/demo-pool/bus_with_multiple_pedestrians_waiting_on_the_rig__b19f3c1a.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Matches a tracked bus with two or more pedestrians positioned within its right-side spatial margin."
+ },
+ {
+  "query": "car driving in bus lane",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/car_driving_in_bus_lane__5589de60.mp4",
+    "poster": "assets/demo-pool/car_driving_in_bus_lane__5589de60.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Checks moving passenger-car tracks for footprint overlap with dedicated bus-lane polygons in the HD map."
+ },
+ {
+  "query": "cement mixer on the side of the road",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/cement_mixer_on_the_side_of_the_road__7a2c222d.mp4",
+    "poster": "assets/demo-pool/cement_mixer_on_the_side_of_the_road__7a2c222d.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "3D perception labels it only as a generic truck; recognizing a cement mixer's revolving drum requires camera imagery."
+ },
+ {
+  "query": "child crossing street holding hands with their parent",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/child_crossing.mp4",
+    "poster": "assets/examples/child_crossing.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Tracker boxes group all people under a single pedestrian class; recognizing parent-child stature and hand-holding requires video."
+ },
+ {
+  "query": "construction cone indicating damage to road",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/visual-demo/matches-focus.mp4",
+    "poster": "assets/visual-demo/matches-focus.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Cones are tracked in 3D, but potholes or broken pavement beside them are surface defects visible only on camera."
+ },
+ {
+  "query": "construction signs indicating road is closed",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/construction_signs_indicating_road_is_closed__9e9bcfb7.mp4",
+    "poster": "assets/demo-pool/construction_signs_indicating_road_is_closed__9e9bcfb7.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "3D tracks detect generic sign boxes but not legend text; reading 'Road Closed' construction signage requires camera imagery."
+ },
+ {
+  "query": "construction vehicle working on the road",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/construction_vehicle_working_on_the_road__58fed0d4.mp4",
+    "poster": "assets/demo-pool/construction_vehicle_working_on_the_road__58fed0d4.jpg",
+    "camera": "left-side camera"
+   }
+  ],
+  "evidence": "Perception has no construction-machinery category, and active roadwork operation such as excavation or paving must be verified visually."
+ },
+ {
+  "query": "dog near pedestrian",
+  "route": "symbolic",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/dog_near_pedestrian.mp4",
+    "poster": "assets/examples/dog_near_pedestrian.jpg",
+    "camera": "rear-left camera"
+   },
+   {
+    "video": "assets/demo-matches/dog_2.mp4",
+    "poster": "assets/demo-matches/dog_2.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-matches/dog_3.mp4",
+    "poster": "assets/demo-matches/dog_3.jpg",
+    "camera": "left-side camera"
+   }
+  ],
+  "evidence": "Dogs and pedestrians are distinct 3D tracked classes, allowing pairwise proximity to be evaluated directly at shared timestamps."
+ },
+ {
+  "query": "dog on roadway",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/dog_on_roadway__f1275002.mp4",
+    "poster": "assets/demo-pool/dog_on_roadway__f1275002.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Tests tracked 3D dog trajectories directly for footprint overlap with drivable-road geometry in the HD map."
+ },
+ {
+  "query": "ego vehicle approaching stopped delivery truck",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/ego_vehicle_approaching_stopped_delivery_truck__9bb1f857.mp4",
+    "poster": "assets/demo-pool/ego_vehicle_approaching_stopped_delivery_truck__9bb1f857.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Approximates the delivery truck with stationary box-truck tracks ahead while measuring closing distance from the ego trajectory."
+ },
+ {
+  "query": "food truck set up in vehicle lane",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/food_truck_set_up_in_vehicle_lane__de9cf513.mp4",
+    "poster": "assets/demo-pool/food_truck_set_up_in_vehicle_lane__de9cf513.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Tracks locate a stationary truck in the lane, but service awnings, open order windows, and menus identify a set-up food truck on camera."
+ },
+ {
+  "query": "forklift unloading vehicle",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/forklift_unloading_vehicle__20d47f81.mp4",
+    "poster": "assets/demo-pool/forklift_unloading_vehicle__20d47f81.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Forklifts have no dedicated 3D track class, and active cargo unloading with raised forks is observable only in camera video."
+ },
+ {
+  "query": "jaywalking pedestrian",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/jaywalking_pedestrian__dfc6d65f.mp4",
+    "poster": "assets/demo-pool/jaywalking_pedestrian__dfc6d65f.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Evaluates pedestrian 3D tracks that enter drivable-road geometry while remaining outside all mapped crosswalk polygons."
+ },
+ {
+  "query": "large truck being towed",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/large_truck_being_towed__3bffdcff.mp4",
+    "poster": "assets/demo-pool/large_truck_being_towed__3bffdcff.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "3D tracks represent nearby trucks as separate boxes without physical linkage; confirming a tow rig pulling a disabled truck requires video."
+ },
+ {
+  "query": "motorcycle between stopped vehicles",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/motorcycle_between_stopped_vehicles__51bbdd4d.mp4",
+    "poster": "assets/demo-pool/motorcycle_between_stopped_vehicles__51bbdd4d.jpg",
+    "camera": "front-right camera"
+   },
+   {
+    "video": "assets/demo-pool/motorcycle_between_stopped_vehicles__d5fa4d54.mp4",
+    "poster": "assets/demo-pool/motorcycle_between_stopped_vehicles__d5fa4d54.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Resolves spatial flanking and zero-speed constraints between a tracked motorcycle and stationary vehicles on either side."
+ },
+ {
+  "query": "multiple motorcycles ahead of the ego vehicle",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/multiple_motorcycles_ahead_of_the_ego_vehicle__20bcd747.mp4",
+    "poster": "assets/demo-pool/multiple_motorcycles_ahead_of_the_ego_vehicle__20bcd747.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Enforces a minimum actor count of two on tracked motorcycles positioned within the forward zone of the ego vehicle."
+ },
+ {
+  "query": "multiple people jaywalking in front of the ego vehicle",
+  "route": "symbolic",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/demo/matches.mp4",
+    "poster": "assets/demo/matches.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Composes pedestrian count (at least two), on-road placement outside mapped crosswalks, and forward position relative to the ego vehicle."
+ },
+ {
+  "query": "parked car with turned wheels",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/parked_car_with_turned_wheels__95bf6003.mp4",
+    "poster": "assets/demo-pool/parked_car_with_turned_wheels__95bf6003.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "3D bounding boxes capture vehicle body yaw but not front-wheel steering angle, which is visible only in camera imagery."
+ },
+ {
+  "query": "parked cars blocking in other parked cars",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/parked_cars_blocking_in_other_parked_cars__e13c06cb.mp4",
+    "poster": "assets/demo-pool/parked_cars_blocking_in_other_parked_cars__e13c06cb.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Off-street parking stalls are unmapped, and judging whether parked vehicles physically trap others from exiting requires visual scene reasoning."
+ },
+ {
+  "query": "passenger vehicle turning left at intersection",
+  "route": "symbolic",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/demo/turn_left_cam.mp4",
+    "poster": "assets/demo/turn_left_cam.jpg",
+    "camera": "front camera"
+   },
+   {
+    "video": "assets/demo-matches/turn_left_2.mp4",
+    "poster": "assets/demo-matches/turn_left_2.jpg",
+    "camera": "rear-left camera"
+   },
+   {
+    "video": "assets/demo-matches/turn_left_3.mp4",
+    "poster": "assets/demo-matches/turn_left_3.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Combines leftward trajectory rotation with HD map intersection overlap on passenger-car tracks, followed by BEV map verification."
+ },
+ {
+  "query": "passenger vehicle turning right",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/passenger_vehicle_turning_right__77574006.mp4",
+    "poster": "assets/demo-pool/passenger_vehicle_turning_right__77574006.jpg",
+    "camera": "front-right camera"
+   },
+   {
+    "video": "assets/demo-pool/passenger_vehicle_turning_right__7dbc2eac.mp4",
+    "poster": "assets/demo-pool/passenger_vehicle_turning_right__7dbc2eac.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Detects rightward heading rotation over passenger-car 3D trajectories at intersections, with BEV verification filtering out heading jitter."
+ },
+ {
+  "query": "pedestrian between moving vehicles on both sides",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_between_moving_vehicles_on_both_sides__cd22abca.mp4",
+    "poster": "assets/demo-pool/pedestrian_between_moving_vehicles_on_both_sides__cd22abca.jpg",
+    "camera": "rear-right camera"
+   },
+   {
+    "video": "assets/demo-pool/pedestrian_between_moving_vehicles_on_both_sides__dfc32963.mp4",
+    "poster": "assets/demo-pool/pedestrian_between_moving_vehicles_on_both_sides__dfc32963.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Matches a tracked pedestrian simultaneously flanked on the left and right by vehicles satisfying nonzero speed thresholds."
+ },
+ {
+  "query": "pedestrian crossing crosswalk during an oncoming vehicle's green light",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_crossing_crosswalk_during_an_oncoming__4c33fc38.mp4",
+    "poster": "assets/demo-pool/pedestrian_crossing_crosswalk_during_an_oncoming__4c33fc38.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Crosswalk occupancy and oncoming traffic are tracked, but active green-light signal state is unrecorded in maps and requires camera video."
+ },
+ {
+  "query": "pedestrian crossing in front of vehicle at crosswalk",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_crossing_in_front_of_vehicle_at_cross__d46ff5df.mp4",
+    "poster": "assets/demo-pool/pedestrian_crossing_in_front_of_vehicle_at_cross__d46ff5df.jpg",
+    "camera": "front-right camera"
+   },
+   {
+    "video": "assets/demo-pool/pedestrian_crossing_in_front_of_vehicle_at_cross__b8489c02.mp4",
+    "poster": "assets/demo-pool/pedestrian_crossing_in_front_of_vehicle_at_cross__b8489c02.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Intersects mapped crosswalk occupancy for a tracked pedestrian with forward longitudinal placement ahead of a vehicle track."
+ },
+ {
+  "query": "pedestrian standing at crosswalk with back to road",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_standing_at_crosswalk_with_back_to_ro__c222c78d.mp4",
+    "poster": "assets/demo-pool/pedestrian_standing_at_crosswalk_with_back_to_ro__c222c78d.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Stationary pedestrian boxes lack reliable torso and gaze orientation; confirming a person's back is turned to the roadway requires camera views."
+ },
+ {
+  "query": "pedestrian under construction protection canopy",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_under_construction_protection_canopy__7039e410.mp4",
+    "poster": "assets/demo-pool/pedestrian_under_construction_protection_canopy__7039e410.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Overhead sidewalk scaffolding and protective walkways are absent from both 3D object classes and 2D HD map geometry."
+ },
+ {
+  "query": "pedestrian using crosswalk during no-crossing symbol",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_using_crosswalk_during_no_crossing_sy__f292cc5c.mp4",
+    "poster": "assets/demo-pool/pedestrian_using_crosswalk_during_no_crossing_sy__f292cc5c.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Mapped crosswalks track where the pedestrian crosses, but reading an active 'Don't Walk' signal display requires camera footage."
+ },
+ {
+  "query": "pedestrian walking down the center of a street",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_walking_down_the_center_of_a_street__0c3bad78.mp4",
+    "poster": "assets/demo-pool/pedestrian_walking_down_the_center_of_a_street__0c3bad78.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Tracks a moving pedestrian sustained inside mapped vehicle-lane corridors away from crosswalks rather than along road edges."
+ },
+ {
+  "query": "pedestrian walking with dog on sidewalk",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_walking_with_dog_on_sidewalk__f1275002.mp4",
+    "poster": "assets/demo-pool/pedestrian_walking_with_dog_on_sidewalk__f1275002.jpg",
+    "camera": "front-right camera"
+   },
+   {
+    "video": "assets/demo-pool/pedestrian_walking_with_dog_on_sidewalk__f6cc0ebf.mp4",
+    "poster": "assets/demo-pool/pedestrian_walking_with_dog_on_sidewalk__f6cc0ebf.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Pairs co-moving pedestrian and dog 3D tracks within close range outside the mapped drivable-road boundary."
+ },
+ {
+  "query": "pedestrian walking with stroller",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrian_walking_with_stroller__51bbdd4d.mp4",
+    "poster": "assets/demo-pool/pedestrian_walking_with_stroller__51bbdd4d.jpg",
+    "camera": "right-side camera"
+   },
+   {
+    "video": "assets/demo-pool/pedestrian_walking_with_stroller__070bbf42.mp4",
+    "poster": "assets/demo-pool/pedestrian_walking_with_stroller__070bbf42.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Strollers and pedestrians are distinct 3D tracked classes, matched by joint walking motion within tight pairwise distance."
+ },
+ {
+  "query": "pedestrians facing each other at close range, possibly conversing",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrians_facing_each_other_at_close_range_pos__dfc32963.mp4",
+    "poster": "assets/demo-pool/pedestrians_facing_each_other_at_close_range_pos__dfc32963.jpg",
+    "camera": "left-side camera"
+   },
+   {
+    "video": "assets/demo-pool/pedestrians_facing_each_other_at_close_range_pos__e50e7698.mp4",
+    "poster": "assets/demo-pool/pedestrians_facing_each_other_at_close_range_pos__e50e7698.jpg",
+    "camera": "right-side camera"
+   }
+  ],
+  "evidence": "With conversation hedged as optional, stationary pedestrians within close pairwise range and opposing 3D headings satisfy the query symbolically."
+ },
+ {
+  "query": "pedestrians getting off bus",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/pedestrians_getting_off_bus__b19f3c1a.mp4",
+    "poster": "assets/demo-pool/pedestrians_getting_off_bus__b19f3c1a.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Captured structurally by pedestrian tracks emerging immediately beside the boarding side of a stationary bus."
+ },
+ {
+  "query": "people conversing while on the street",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/people_conversing_while_on_the_street__8749f79f.mp4",
+    "poster": "assets/demo-pool/people_conversing_while_on_the_street__8749f79f.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Tracks show pedestrians standing together on the road, but confirming active conversation rather than incidental proximity requires visual cues."
+ },
+ {
+  "query": "people exiting a vehicle from both sides at once",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/people_exiting_a_vehicle_from_both_sides_at_once__7e4d67b3.mp4",
+    "poster": "assets/demo-pool/people_exiting_a_vehicle_from_both_sides_at_once__7e4d67b3.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Rigid 3D cuboids omit open doors, so distinguishing passengers simultaneously stepping out of both sides from passersby requires video."
+ },
+ {
+  "query": "people standing at a bus stop",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/people_standing_at_a_bus_stop__52071780.mp4",
+    "poster": "assets/demo-pool/people_standing_at_a_bus_stop__52071780.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Transit shelters, benches, and bus-stop signage are unmapped in HD map layers and must be recognized in camera imagery."
+ },
+ {
+  "query": "person in wheelchair traveling down the street",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/person_in_wheelchair_traveling_down_the_street__de56b100.mp4",
+    "poster": "assets/demo-pool/person_in_wheelchair_traveling_down_the_street__de56b100.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Wheelchairs are a native 3D tracked category whose motion along mapped drivable-road polygons is evaluated deterministically."
+ },
+ {
+  "query": "person on a ladder",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/person_on_a_ladder__f1275002.mp4",
+    "poster": "assets/demo-pool/person_on_a_ladder__f1275002.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Ladders are not a tracked object class, and elevated climbing posture cannot be distinguished from planar pedestrian boxes."
+ },
+ {
+  "query": "person with shopping cart interrupting ego vehicle's turn",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/person_with_shopping_cart_interrupting_ego_vehic__b5a7ff7e.mp4",
+    "poster": "assets/demo-pool/person_with_shopping_cart_interrupting_ego_vehic__b5a7ff7e.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Unlike strollers, shopping carts lack a 3D tracker category and must be identified visually as the ego vehicle turns."
+ },
+ {
+  "query": "road work crew at a busy intersection",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/road_work_crew.mp4",
+    "poster": "assets/examples/road_work_crew.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Tracks detect pedestrians at an intersection, but high-visibility vests, hard hats, and crew activity distinguish road workers on camera."
+ },
+ {
+  "query": "school bus at pedestrian crossing",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/school_bus_at_pedestrian_crossing__1da4a0aa.mp4",
+    "poster": "assets/demo-pool/school_bus_at_pedestrian_crossing__1da4a0aa.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-pool/school_bus_at_pedestrian_crossing__bdb9d309.mp4",
+    "poster": "assets/demo-pool/school_bus_at_pedestrian_crossing__bdb9d309.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "School buses are a dedicated 3D tracked class tested directly for spatial overlap with HD map crosswalk polygons."
+ },
+ {
+  "query": "school bus near construction zone",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/school_bus_near_construction_zone__f3cd0d0d.mp4",
+    "poster": "assets/demo-pool/school_bus_near_construction_zone__f3cd0d0d.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Approximates the work zone via tracked construction cones and barrels positioned within range of a 3D school-bus track."
+ },
+ {
+  "query": "school bus stuck on top of intersection due to traffic",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/school_bus_stuck_on_top_of_intersection_due_to_t__1da4a0aa.mp4",
+    "poster": "assets/demo-pool/school_bus_stuck_on_top_of_intersection_due_to_t__1da4a0aa.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Combines stationary school-bus kinematics inside a mapped intersection polygon with blocking vehicles ahead."
+ },
+ {
+  "query": "semi cab without a trailer",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/semi_cab_without_a_trailer__36aec72e.mp4",
+    "poster": "assets/demo-pool/semi_cab_without_a_trailer__36aec72e.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Cabs and trailers are tracked without hitch state; confirming a bobtail tractor with an empty fifth wheel rather than an occluded trailer requires video."
+ },
+ {
+  "query": "semi with trailer making left turn from the rightmost lane",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/semi_with_trailer_making_left_turn_from_the_righ__adf9a841.mp4",
+    "poster": "assets/demo-pool/semi_with_trailer_making_left_turn_from_the_righ__adf9a841.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Symbolic map primitives identify vehicle lanes and left turns, but do not index multi-lane rank ('rightmost lane') before the turn begins."
+ },
+ {
+  "query": "stopped delivery vehicle blocking ego vehicle in driving lane",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/stopped_delivery_vehicle_blocking_ego_vehicle_in__280269f9.mp4",
+    "poster": "assets/demo-pool/stopped_delivery_vehicle_blocking_ego_vehicle_in__280269f9.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Commercial carrier livery and hazard flashers distinguish a delivery vehicle from ordinary stopped traffic only in camera imagery."
+ },
+ {
+  "query": "three busses traveling in the same lane",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/three_busses_traveling_in_the_same_lane__e2e921fe.mp4",
+    "poster": "assets/demo-pool/three_busses_traveling_in_the_same_lane__e2e921fe.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Enforces a minimum count of three moving bus tracks aligned within the same heading-matched lane corridor."
+ },
+ {
+  "query": "truck cab with trailer sharing lane with regular vehicle",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/truck_cab_with_trailer_sharing_lane_with_regular__adf9a841.mp4",
+    "poster": "assets/demo-pool/truck_cab_with_trailer_sharing_lane_with_regular__adf9a841.jpg",
+    "camera": "front camera"
+   },
+   {
+    "video": "assets/demo-pool/truck_cab_with_trailer_sharing_lane_with_regular__05fa5048.mp4",
+    "poster": "assets/demo-pool/truck_cab_with_trailer_sharing_lane_with_regular__05fa5048.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Truck cabs, trailers, and regular cars are all tracked 3D categories tested for simultaneous occupancy of a shared lane corridor."
+ },
+ {
+  "query": "truck with long trailer making turn at intersection",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/truck_with_long_trailer_making_turn_at_intersect__2c652f9e.mp4",
+    "poster": "assets/demo-pool/truck_with_long_trailer_making_turn_at_intersect__2c652f9e.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Tracker boxes do not reliably link or measure articulated trailer length through turns, so judging a long trailer turning requires video."
+ },
+ {
+  "query": "truck with trailer making a wide right turn over lane",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/truck_with_trailer_making_a_wide_right_turn_over__7de2e535.mp4",
+    "poster": "assets/demo-pool/truck_with_trailer_making_a_wide_right_turn_over__7de2e535.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Verifying an articulated trailer swinging wide across adjacent lane markings during a right turn exceeds single-box turn primitives."
+ },
+ {
+  "query": "two motorcycles at a stop sign",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/two_motorcycles_at_a_stop_sign__20bcd747.mp4",
+    "poster": "assets/demo-pool/two_motorcycles_at_a_stop_sign__20bcd747.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Pairs at least two motorcycle tracks within range of a tracked stop sign, with BEV verification confirming lane regulation."
+ },
+ {
+  "query": "vehicle approaching ego vehicle during unprotected left turn",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_approaching_ego_vehicle_during_unprotect__96dd6923.mp4",
+    "poster": "assets/demo-pool/vehicle_approaching_ego_vehicle_during_unprotect__96dd6923.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Trajectories capture the oncoming approach and turn, but confirming an unprotected turn phase (no green arrow) requires seeing traffic signals."
+ },
+ {
+  "query": "vehicle being crossed by a pedestrian",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_being_crossed_by_a_pedestrian__04994d08.mp4",
+    "poster": "assets/demo-pool/vehicle_being_crossed_by_a_pedestrian__04994d08.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_being_crossed_by_a_pedestrian__7e4d67b3.mp4",
+    "poster": "assets/demo-pool/vehicle_being_crossed_by_a_pedestrian__7e4d67b3.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Resolved from a moving pedestrian trajectory traversing the forward zone of a tracked vehicle."
+ },
+ {
+  "query": "vehicle carrying a bicycle",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_carrying_a_bicycle__d5fa4d54.mp4",
+    "poster": "assets/demo-pool/vehicle_carrying_a_bicycle__d5fa4d54.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "A roof- or hitch-mounted bicycle moves as part of the host car rather than an independent cyclist track, requiring visual identification."
+ },
+ {
+  "query": "vehicle changing lanes but then changing back within a few seconds",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_changing_lanes_but_then_changing_back_wi__4e3fedbb.mp4",
+    "poster": "assets/demo-pool/vehicle_changing_lanes_but_then_changing_back_wi__4e3fedbb.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Detected by pairing opposing leftward and rightward lane-change primitives across consecutive slices of the vehicle's 3D trajectory."
+ },
+ {
+  "query": "vehicle crossing over railroad tracks",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_crossing_over_railroad_tracks__201fe83b.mp4",
+    "poster": "assets/demo-pool/vehicle_crossing_over_railroad_tracks__201fe83b.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "At-grade railroad rails and crossing markings are absent from HD map layers and must be identified in camera video."
+ },
+ {
+  "query": "vehicle crossing path of another vehicle",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_crossing_path_of_another_vehicle__3bffdcff.mp4",
+    "poster": "assets/demo-pool/vehicle_crossing_path_of_another_vehicle__3bffdcff.jpg",
+    "camera": "front-right camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_crossing_path_of_another_vehicle__ba67827f.mp4",
+    "poster": "assets/demo-pool/vehicle_crossing_path_of_another_vehicle__ba67827f.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Intersecting vehicle trajectories are captured directly with the post-encroachment conflict primitive over 3D tracks."
+ },
+ {
+  "query": "vehicle cutting across lanes in front of ego vehicle and merging between two other vehicles",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_cutting_across_lanes_in_front_of_ego_veh__c8ec7be0.mp4",
+    "poster": "assets/demo-pool/vehicle_cutting_across_lanes_in_front_of_ego_veh__c8ec7be0.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "A multi-lane sweep that ends by slotting into a gap between two vehicles spans sequential stages beyond simultaneous symbolic relations."
+ },
+ {
+  "query": "vehicle cutting across lanes in front of ego vehicle to make a turn",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_cutting_across_lanes_in_front_of_ego_veh__2f2321d2.mp4",
+    "poster": "assets/demo-pool/vehicle_cutting_across_lanes_in_front_of_ego_veh__2f2321d2.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Chaining a multi-lane diagonal cut-in ahead of ego into an immediate turn involves sequential stages outside single-slice symbolic predicates."
+ },
+ {
+  "query": "vehicle following another vehicle too closely",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_following_another_vehicle_too_closely__d1395998.mp4",
+    "poster": "assets/demo-pool/vehicle_following_another_vehicle_too_closely__d1395998.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_following_another_vehicle_too_closely__f668074d.mp4",
+    "poster": "assets/demo-pool/vehicle_following_another_vehicle_too_closely__f668074d.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Evaluates moving same-lane vehicle pairs using a tightened longitudinal following-distance threshold on 3D tracks."
+ },
+ {
+  "query": "vehicle getting passed from the right",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_getting_passed_from_the_right__52971a8a.mp4",
+    "poster": "assets/demo-pool/vehicle_getting_passed_from_the_right__52971a8a.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_getting_passed_from_the_right__b6e967f6.mp4",
+    "poster": "assets/demo-pool/vehicle_getting_passed_from_the_right__b6e967f6.jpg",
+    "camera": "rear-left camera"
+   }
+  ],
+  "evidence": "Applies the right-side overtaking primitive directly to pairwise longitudinal and lateral motion between two vehicle tracks."
+ },
+ {
+  "query": "vehicle hard braking with another vehicle ahead",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_hard_braking_with_another_vehicle_ahead__72cf3ca1.mp4",
+    "poster": "assets/demo-pool/vehicle_hard_braking_with_another_vehicle_ahead__72cf3ca1.jpg",
+    "camera": "rear-right camera"
+   }
+  ],
+  "evidence": "Pairs an elevated deceleration threshold on the braking vehicle's 3D track with a lead vehicle positioned ahead."
+ },
+ {
+  "query": "vehicle making a u-turn crossing in front of ego vehicle",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_making_a_u_turn_crossing_in_front_of_ego__b8489c02.mp4",
+    "poster": "assets/demo-pool/vehicle_making_a_u_turn_crossing_in_front_of_ego__b8489c02.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Combines compact heading reversal (U-turn) on a 3D vehicle track with traversal across the ego vehicle's forward zone."
+ },
+ {
+  "query": "vehicle making unprotected left turn as ego vehicle is oncoming",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_making_unprotected_left_turn_as_ego_vehi__cd22abca.mp4",
+    "poster": "assets/demo-pool/vehicle_making_unprotected_left_turn_as_ego_vehi__cd22abca.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Tracks capture the opposing approach and left turn, but verifying an unprotected signal phase requires viewing intersection traffic lights."
+ },
+ {
+  "query": "vehicle maneuvering between construction barriers",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_maneuvering_between_construction_barrier__f2576c8a.mp4",
+    "poster": "assets/demo-pool/vehicle_maneuvering_between_construction_barrier__f2576c8a.jpg",
+    "camera": "rear-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_maneuvering_between_construction_barrier__7e4d67b3.mp4",
+    "poster": "assets/demo-pool/vehicle_maneuvering_between_construction_barrier__7e4d67b3.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Construction barriers are tracked 3D objects, enabling lateral flanking constraints around a moving vehicle to be evaluated symbolically."
+ },
+ {
+  "query": "vehicle parked on the curb",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_parked_on_the_curb__a7636fca.mp4",
+    "poster": "assets/demo-pool/vehicle_parked_on_the_curb__a7636fca.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Planar track boxes near road edges cannot distinguish curb-mounted tires from street parking; elevated wheels on the curb require camera views."
+ },
+ {
+  "query": "vehicle parked perpendicular to the street",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_parked_perpendicular_to_the_street__a1589ae2.mp4",
+    "poster": "assets/demo-pool/vehicle_parked_perpendicular_to_the_street__a1589ae2.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Off-street perpendicular stalls lie outside mapped lanes, and symbolic primitives do not compare a stationary vehicle's yaw against the street axis."
+ },
+ {
+  "query": "vehicle passing ego vehicle on nearly empty straight road",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_passing_ego_vehicle_on_nearly_empty_stra__bbd19ca1.mp4",
+    "poster": "assets/demo-pool/vehicle_passing_ego_vehicle_on_nearly_empty_stra__bbd19ca1.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Tracks capture the pass, but symbolic plans enforce minimum actor counts rather than scene-wide traffic sparsity ('nearly empty') or road straightness."
+ },
+ {
+  "query": "vehicle passing stopped truck with pedestrian nearby",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_passing_stopped_truck_with_pedestrian_ne__78da7b7e.mp4",
+    "poster": "assets/demo-pool/vehicle_passing_stopped_truck_with_pedestrian_ne__78da7b7e.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Composes three-actor kinematics and spatial relations: a vehicle overtaking a stationary truck while a pedestrian track is within range."
+ },
+ {
+  "query": "vehicle pulling a trailer",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_pulling_a_trailer__88f47a10.mp4",
+    "poster": "assets/demo-pool/vehicle_pulling_a_trailer__88f47a10.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Pairs a moving vehicle track with a tracked vehicular trailer following immediately behind in the same heading-aligned corridor."
+ },
+ {
+  "query": "vehicle pulling out of parking lot through a lane of traffic",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_pulling_out_of_parking_lot_through_a_lan__52971a8a.mp4",
+    "poster": "assets/demo-pool/vehicle_pulling_out_of_parking_lot_through_a_lan__52971a8a.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Off-street parking lots and driveway exits are absent from HD map polygons, requiring camera context to identify where the vehicle emerges."
+ },
+ {
+  "query": "vehicle reversing to parallel park",
+  "route": "visual",
+  "curated": true,
+  "matches": [
+   {
+    "video": "assets/examples/parallel_park.mp4",
+    "poster": "assets/examples/parallel_park.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Low-speed 3D tracks lack gear state, whereas illuminated reverse lights and backing alignment into a curbside gap are clear on camera."
+ },
+ {
+  "query": "vehicle running a red light across intersection in front of ego vehicle",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_running_a_red_light_across_intersection___9a448a80.mp4",
+    "poster": "assets/demo-pool/vehicle_running_a_red_light_across_intersection___9a448a80.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Intersection crossing ahead of ego is tracked, but confirming a red-light violation requires observing live signal phase in camera footage."
+ },
+ {
+  "query": "vehicle stopped at construction barrel",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_stopped_at_construction_barrel__2ff4f798.mp4",
+    "poster": "assets/demo-pool/vehicle_stopped_at_construction_barrel__2ff4f798.jpg",
+    "camera": "front-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_stopped_at_construction_barrel__0bae3b5e.mp4",
+    "poster": "assets/demo-pool/vehicle_stopped_at_construction_barrel__0bae3b5e.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Construction barrels are a native 3D tracked class, paired by distance with a vehicle below the stop-speed threshold."
+ },
+ {
+  "query": "vehicle stopped in front of stop bar",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_stopped_in_front_of_stop_bar__5f8f4a26.mp4",
+    "poster": "assets/demo-pool/vehicle_stopped_in_front_of_stop_bar__5f8f4a26.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "Painted transverse stop bars are omitted from HD map vector layers, so verifying where a vehicle halts relative to the line requires video."
+ },
+ {
+  "query": "vehicle traveling over a double yellow to get around a stopped vehicle",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_traveling_over_a_double_yellow_to_get_ar__0fb7276f.mp4",
+    "poster": "assets/demo-pool/vehicle_traveling_over_a_double_yellow_to_get_ar__0fb7276f.jpg",
+    "camera": "front camera"
+   }
+  ],
+  "evidence": "HD maps omit painted centerline colors and double-yellow markings, so confirming a pass across a solid double-yellow divider requires video."
+ },
+ {
+  "query": "vehicle turning right with pedestrian in front",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_turning_right_with_pedestrian_in_front__77574006.mp4",
+    "poster": "assets/demo-pool/vehicle_turning_right_with_pedestrian_in_front__77574006.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Intersects rightward turn kinematics on a vehicle track with a pedestrian track occupying its forward spatial zone."
+ },
+ {
+  "query": "vehicle with multiple construction cones on the left side",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicle_with_multiple_construction_cones_on_the___f2576c8a.mp4",
+    "poster": "assets/demo-pool/vehicle_with_multiple_construction_cones_on_the___f2576c8a.jpg",
+    "camera": "rear-left camera"
+   },
+   {
+    "video": "assets/demo-pool/vehicle_with_multiple_construction_cones_on_the___58fed0d4.mp4",
+    "poster": "assets/demo-pool/vehicle_with_multiple_construction_cones_on_the___58fed0d4.jpg",
+    "camera": "front-left camera"
+   }
+  ],
+  "evidence": "Matches a tracked vehicle with at least two 3D construction-cone detections positioned within its left-side spatial margin."
+ },
+ {
+  "query": "vehicles neighboring a valid space to parallel park",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/vehicles_neighboring_a_valid_space_to_parallel_p__27be7d34.mp4",
+    "poster": "assets/demo-pool/vehicles_neighboring_a_valid_space_to_parallel_p__27be7d34.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Tracks measure gaps between parked cars, but confirming a legally valid stall free of hydrants, driveway cuts, or signage requires camera inspection."
+ },
+ {
+  "query": "wheeled device (e.g., golf cart, segway) sharing a lane with a moving vehicle",
+  "route": "symbolic",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/wheeled_device_e_g_golf_cart_segway_sharing_a_la__27c03d98.mp4",
+    "poster": "assets/demo-pool/wheeled_device_e_g_golf_cart_segway_sharing_a_la__27c03d98.jpg",
+    "camera": "right-side camera"
+   }
+  ],
+  "evidence": "Wheeled micromobility devices are a native 3D tracked class tested for shared lane-corridor occupancy with a moving vehicle."
+ },
+ {
+  "query": "white bollards surrounded by snow",
+  "route": "visual",
+  "curated": false,
+  "matches": [
+   {
+    "video": "assets/demo-pool/white_bollards_surrounded_by_snow__72cf3ca1.mp4",
+    "poster": "assets/demo-pool/white_bollards_surrounded_by_snow__72cf3ca1.jpg",
+    "camera": "front-right camera"
+   }
+  ],
+  "evidence": "Bollards are tracked as 3D boxes, but white paint color and surrounding snow accumulation are purely visual scene attributes."
+ }
+]

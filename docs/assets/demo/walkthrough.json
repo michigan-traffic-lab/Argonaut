@@ -1,0 +1,117 @@
+{
+  "query": "multiple people jaywalking in front of the ego vehicle",
+  "log_id": "78f7cb5c-9d51-34f0-b356-9b3d83263c75",
+  "camera": "ring_front_center",
+  "plan": {
+    "prompt": "multiple people jaywalking in front of the ego vehicle",
+    "split": "val",
+    "referred_actor": {
+      "category": "PEDESTRIAN",
+      "min_count": 2,
+      "constraint": [
+        "on_road",
+        {
+          "op": "not",
+          "child": "at_crosswalk"
+        }
+      ]
+    },
+    "related_actor": {
+      "category": "EGO_VEHICLE"
+    },
+    "relation": "in_front_of"
+  },
+  "clip_duration": 5.1,
+  "fps": 10,
+  "match_start": 0.0,
+  "match_end": 3.500245,
+  "matched_timestamps": 8,
+  "matched_tracks": 3,
+  "timeline": [
+    {
+      "time": 0.0,
+      "actors": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "time": 0.500319,
+      "actors": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "time": 0.999973,
+      "actors": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "time": 1.500294,
+      "actors": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "time": 1.999949,
+      "actors": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "time": 2.50027,
+      "actors": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "time": 2.999925,
+      "actors": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "time": 3.500245,
+      "actors": [
+        "P2",
+        "P3"
+      ]
+    }
+  ],
+  "masked_bev": {
+    "retained_tracks": [
+      "65037",
+      "65044",
+      "67139",
+      "EGO_VEHICLE"
+    ],
+    "removed": "All unrelated context actors",
+    "preserved": "Road and crosswalk geometry, camera framing, and timestamps"
+  },
+  "review": {
+    "input_video": "bev-masked.mp4",
+    "simulated": true,
+    "answer": "yes",
+    "response": "Multiple pedestrians (green circles) cross the two-lane roadway ahead of the ego vehicle (purple rectangle), outside any marked crosswalk. Therefore, the video supports the queried scenario.",
+    "verdict": "ANSWER: YES"
+  },
+  "provenance": {
+    "plan": "symbolic_query.json",
+    "evidence": ".cache/rule/val/timestamp.json",
+    "camera": "Original AV2 camera frames, cropped for presentation. Boxes interpolate retained track observations.",
+    "bev": "Rendered from the same retained tracks and AV2 map. Green: active referred actors; purple: ego vehicle; gray: context.",
+    "review": "Illustrative response written for this walkthrough. This query was not flagged for BEV verification in the saved benchmark run.",
+    "timing": "Stage timings are for presentation, not measured inference latency."
+  }
+}

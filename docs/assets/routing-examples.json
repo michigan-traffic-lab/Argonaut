@@ -1,0 +1,189 @@
+[
+  {
+    "query": "multiple people jaywalking in front of the ego vehicle",
+    "route": "symbolic",
+    "evidence": "Composes pedestrian count (at least two), on-road placement outside mapped crosswalks, and forward position relative to ego.",
+    "cues": [
+      "Actor count",
+      "Road & crosswalk map",
+      "Relative position"
+    ],
+    "actors": "At least two pedestrians",
+    "summary": "On the road, outside crosswalks, and ahead of the ego vehicle.",
+    "plan": {
+      "prompt": "multiple people jaywalking in front of the ego vehicle",
+      "split": "val",
+      "referred_actor": {
+        "category": "PEDESTRIAN",
+        "min_count": 2,
+        "constraint": [
+          "on_road",
+          {
+            "op": "not",
+            "child": "at_crosswalk"
+          }
+        ]
+      },
+      "related_actor": {
+        "category": "EGO_VEHICLE"
+      },
+      "relation": "in_front_of"
+    },
+    "walkthrough": "#walkthrough"
+  },
+  {
+    "query": "bicycle following closely behind a vehicle",
+    "route": "symbolic",
+    "evidence": "Evaluates on-road bicycle and vehicle 3D tracks using a tightened 15 m longitudinal following-distance threshold.",
+    "cues": [
+      "Road context",
+      "Following distance",
+      "Relative position"
+    ],
+    "actors": "Bicycle or bicyclist",
+    "summary": "Both on-road; bicycle behind the vehicle (longitudinal gap ≤ 15 m).",
+    "plan": {
+      "prompt": "bicycle following closely behind a vehicle",
+      "split": "val",
+      "referred_actor": {
+        "category": [
+          "BICYCLE",
+          "BICYCLIST"
+        ],
+        "constraint": [
+          "on_road"
+        ]
+      },
+      "related_actor": {
+        "category": "VEHICLE",
+        "constraint": [
+          "on_road"
+        ]
+      },
+      "relation": {
+        "relation": "behind",
+        "params": {
+          "within_longitudinal_distance": 15.0
+        }
+      }
+    }
+  },
+  {
+    "query": "active vehicle at stop sign",
+    "route": "symbolic",
+    "evidence": "Pairs tracked vehicles and 3D stop signs by range, using BEV map verification to confirm which lane the sign regulates.",
+    "cues": [
+      "Track proximity",
+      "Lane–sign geometry"
+    ],
+    "actors": "Vehicle",
+    "summary": "Find vehicles near stop signs.",
+    "plan": {
+      "prompt": "active vehicle at stop sign",
+      "split": "val",
+      "referred_actor": {
+        "category": "VEHICLE"
+      },
+      "related_actor": {
+        "category": "STOP_SIGN"
+      },
+      "relation": "in_range",
+      "bev_review": true
+    }
+  },
+  {
+    "query": "child crossing street holding hands with their parent",
+    "route": "visual",
+    "evidence": "Tracker boxes group all people under a single pedestrian class; recognizing parent-child stature and hand-holding requires video.",
+    "cues": [
+      "Parent–child appearance",
+      "Hand-holding interaction"
+    ],
+    "actors": "Pedestrian",
+    "summary": "Find a child holding hands with a parent while crossing the street; select the participating people.",
+    "plan": {
+      "prompt": "child crossing street holding hands with their parent",
+      "split": "val",
+      "processing_method": "front_camera",
+      "referred_actor": {
+        "category": "PEDESTRIAN"
+      }
+    }
+  },
+  {
+    "query": "construction cone indicating damage to road",
+    "route": "visual",
+    "evidence": "Cones are tracked in 3D, but potholes or broken pavement beside them are surface defects visible only on camera.",
+    "cues": [
+      "Road-surface damage",
+      "Cone context"
+    ],
+    "actors": "Construction cone",
+    "summary": "Find cones marking road damage and select their tracks.",
+    "plan": {
+      "prompt": "construction cone indicating damage to road",
+      "split": "val",
+      "processing_method": "all_cameras",
+      "referred_actor": {
+        "category": "CONSTRUCTION_CONE"
+      }
+    },
+    "walkthrough": "#visual-walkthrough"
+  },
+  {
+    "query": "Ego vehicle reflected in the windows of a nearby building",
+    "route": "visual",
+    "evidence": "Window reflections produce no 3D LiDAR tracks; recognizing the ego vehicle mirrored in building glass requires camera imagery.",
+    "cues": [
+      "Window reflection",
+      "Scene appearance"
+    ],
+    "actors": "Ego vehicle",
+    "summary": "Find the ego vehicle’s reflection in nearby building windows.",
+    "plan": {
+      "prompt": "Ego vehicle reflected in the windows of a nearby building",
+      "split": "val",
+      "processing_method": "all_cameras",
+      "referred_actor": {
+        "category": "EGO_VEHICLE"
+      }
+    }
+  },
+  {
+    "query": "accelerating vehicle changing lanes to the right",
+    "route": "symbolic",
+    "evidence": "Composes forward acceleration and rightward lateral lane-shift primitives directly over the vehicle's 3D trajectory.",
+    "cues": [
+      "Speed kinematics",
+      "Lateral lane shift"
+    ],
+    "plan": {
+      "prompt": "accelerating vehicle changing lanes to the right",
+      "split": "val",
+      "referred_actor": {
+        "category": "VEHICLE",
+        "constraint": [
+          "acceleration",
+          "right_lane_change"
+        ]
+      }
+    }
+  },
+  {
+    "query": "another autonomous vehicle",
+    "route": "visual",
+    "evidence": "3D tracks classify it only as a regular car; identifying roof-mounted LiDAR and camera sensor rigs requires visual inspection.",
+    "cues": [
+      "Sensor-rig appearance",
+      "Vehicle subtype"
+    ],
+    "plan": {
+      "prompt": "another autonomous vehicle",
+      "split": "val",
+      "processing_method": "all_cameras",
+      "referred_actor": {
+        "category": "VEHICLE"
+      }
+    }
+  }
+]

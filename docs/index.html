@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argonaut | Multimodal Scenario Mining for Autonomous Driving</title>
+<meta name="description" content="Argonaut combines symbolic matching and visual reasoning to retrieve driving scenarios from natural-language queries.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="presentation.css">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+<script src="challenge.js" defer></script>
+<script src="tracking.js" defer></script>
+<script src="routing.js" defer></script>
+<script src="atomic-library.js" defer></script>
+<script src="walkthrough.js" defer></script>
+<script src="visual-walkthrough.js" defer></script>
+<script src="visual-models.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="hero" id="top">
+<div class="container">
+<h1><span>Argonaut</span><br>Evidence-Aware Multimodal Scenario Mining<br class="desktop-break"> for Autonomous Driving</h1>
+<p class="authors"><span class="author">Zhijie Qiao<sup>1</sup>,</span> <span class="author">Xiangzhong Ye<sup>2</sup>,</span> <span class="author">Kunda Yang<sup>2</sup>,</span> <span class="author">Jiawei Wang<sup>2,*</sup>,</span> <span class="author">Henry X. Liu<sup>1,2,*</sup></span></p>
+<div class="affiliations"><p><sup>1</sup> Department of Civil and Environmental Engineering, University of Michigan</p><p><sup>2</sup> Transportation Research Institute, University of Michigan</p></div>
+<p class="corresponding">* Corresponding authors</p>
+<div class="resources">
+  <a class="resource" href="assets/papers/argonaut.pdf">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+    Paper (PDF)
+  </a>
+  <a class="resource" href="https://eval.ai/web/challenges/challenge-page/2662/leaderboard/6908">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+    AV2 Leaderboard ↗
+  </a>
+</div>
+</div></header>
+
+<section class="container demo-section" id="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title" class="sr-only">Interactive scenario mining demo</h2>
+  <div class="demo-stage" id="demo-stage">
+    <div class="demo-cloud">
+      <p class="demo-prompt">Natural-language scenario mining</p>
+      <p class="demo-headline">Select a query to retrieve matching driving scenarios</p>
+      <div class="demo-chips" id="demo-chips" role="group" aria-label="Example queries"></div>
+      <div class="demo-tools">
+        <button type="button" class="demo-shuffle" id="demo-shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg>Shuffle queries</button>
+      </div>
+      <p class="demo-hint">Scenarios retrieved from the Argoverse&nbsp;2 validation split.</p>
+    </div>
+    <div class="demo-run" hidden>
+      <div class="demo-run-top">
+        <div class="demo-query-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+          <span class="demo-query-text" id="demo-query-text" aria-live="polite"></span>
+        </div>
+        <button type="button" class="demo-ctrl" id="demo-skip">Skip to result ⏭</button>
+        <button type="button" class="demo-ctrl" id="demo-back">← All queries</button>
+      </div>
+      <ol class="demo-rail" aria-label="Pipeline progress">
+        <li><button type="button" data-step="0"><span>Routing</span></button></li>
+        <li><button type="button" data-step="1"><span>Searching</span></button></li>
+        <li><button type="button" data-step="2"><span>Result</span></button></li>
+      </ol>
+      <div class="demo-panel" id="demo-panel" aria-live="polite"></div>
+    </div>
+    <p class="demo-disclaimer">Argonaut can make mistakes. Please double-check retrieved scenarios.</p>
+  </div>
+</section>
+
+<nav class="section-nav" aria-label="Page sections">
+  <a href="#demo">Demo</a>
+  <a href="#results">AV2 challenge</a>
+  <a href="#overview">Overview</a>
+  <a href="#tracking">Tracking</a>
+  <a href="#query-planning" hidden>Query planning</a>
+  <a href="#walkthrough" hidden>Symbolic matching</a>
+  <a href="#visual-walkthrough" hidden>Visual reasoning</a>
+  <a href="#visual-models">Model comparison</a>
+</nav>
+
+<main id="main">
+
+
+<section class="section challenge-section" id="results" aria-labelledby="challenge-title">
+<div class="container">
+  <h2 id="challenge-title">Argoverse 2 Scenario Mining Challenge</h2>
+  <p class="challenge-intro">CVPR 2026 · Official test-split evaluation (1,500 query–log pairs). <a href="https://eval.ai/web/challenges/challenge-page/2662/leaderboard/6908">EvalAI leaderboard ↗</a></p>
+  <div class="performance-cards">
+    <article><span class="performance-rank">1st place</span><strong>80.75</strong><h3>Log BA ↑</h3><p>Balanced accuracy when<br>retrieving matching logs.</p></article>
+    <article><span class="performance-rank">1st place</span><strong>55.11</strong><h3>HOTA-Track ↑</h3><p>Full-trajectory 3D tracking<br>of the participating actors.</p></article>
+    <article><span class="performance-rank">2nd place</span><strong>75.50</strong><h3>Timestamp BA ↑</h3><p>Balanced accuracy across<br>timestamps within each log.</p></article>
+    <article><span class="performance-rank">2nd place</span><strong>37.04</strong><h3>HOTA-Temporal ↑</h3><p>Event-interval 3D tracking<br>of the participating actors.</p></article>
+  </div>
+  <div class="challenge-chart" aria-labelledby="comparison-title">
+    <h3 id="comparison-title">Test leaderboard comparison</h3>
+    <div class="metric-switch" role="group" aria-label="Select a challenge metric">
+      <button type="button" data-metric="log" aria-pressed="true">Log BA ↑</button>
+      <button type="button" data-metric="track" aria-pressed="false">HOTA-Track ↑</button>
+      <button type="button" data-metric="timestamp" aria-pressed="false">Timestamp BA ↑</button>
+      <button type="button" data-metric="temporal" aria-pressed="false">HOTA-Temporal ↑</button>
+    </div>
+    <div id="challenge-bars" aria-label="Reported Log BA comparison"></div>
+    <p class="chart-caption" id="challenge-chart-status" role="status">Loading comparison…</p>
+  </div>
+</div>
+</section>
+
+<section class="container section introduction" id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Overview</h2>
+  <p class="intro-lead">Argonaut retrieves driving events from free-form natural-language queries, identifying matching logs, localizing event timestamps, and tracking participating actors in 3D.</p>
+  <figure class="overview-figure detail-figure">
+    <img src="assets/figures/architecture.webp" alt="Argonaut architecture: an LLM query planner routes queries to deterministic symbolic matching over 3D tracks and HD maps or VLM visual reasoning over ring-camera footage, producing unified scenario, temporal, and spatial outputs.">
+    <figcaption>An LLM query planner routes structured spatiotemporal queries to deterministic symbolic evaluation over 3D tracks and HD maps, and appearance-dependent queries to VLM reasoning over ring-camera video.</figcaption>
+  </figure>
+</section>
+
+<section class="container section tracking-section" id="tracking" aria-labelledby="tracking-title">
+  <h2 id="tracking-title">Perception and Tracking</h2>
+  <p class="section-intro">Both retrieval pathways operate on 3D object tracks from <a href="https://www.neeharperi.com/files/le3de2e_techreport_cvprw24.pdf">Le3DE2E ↗</a>, shown alongside Argoverse 2 ground-truth annotations.</p>
+  <div class="tracking-comparison" id="tracking-player">
+    <div class="tracking-view-tabs" role="group" aria-label="Tracking comparison views">
+      <button type="button" data-tracking-view="camera" aria-pressed="true">Camera view</button>
+      <button type="button" data-tracking-view="bev" aria-pressed="false">Bird’s-eye view</button>
+    </div>
+    <div class="tracking-pair" id="tracking-camera-pair">
+      <figure><figcaption><strong>Le3DE2E</strong></figcaption><video id="tracking-pred" muted playsinline preload="metadata" poster="assets/tracking-demo/tracked.jpg" src="assets/tracking-demo/tracked.mp4" aria-label="Le3DE2E 3D cuboids projected onto front camera footage"></video></figure>
+      <figure><figcaption><strong>Ground truth</strong></figcaption><video id="tracking-gt" muted playsinline preload="metadata" poster="assets/tracking-demo/ground-truth.jpg" src="assets/tracking-demo/ground-truth.mp4" aria-label="Ground-truth 3D cuboids projected onto front camera footage"></video></figure>
+    </div>
+    <div class="tracking-pair tracking-bev-pair" id="tracking-bev-pair" hidden>
+      <figure><figcaption><strong>Le3DE2E · Bird’s-eye view</strong></figcaption><video id="tracking-pred-bev" muted playsinline preload="metadata" poster="assets/tracking-demo/tracked-bev.jpg" src="assets/tracking-demo/tracked-bev.mp4" aria-label="Bird’s-eye view of Le3DE2E tracks on the HD map"></video></figure>
+      <figure><figcaption><strong>Ground truth · Bird’s-eye view</strong></figcaption><video id="tracking-gt-bev" muted playsinline preload="metadata" poster="assets/tracking-demo/ground-truth-bev.jpg" src="assets/tracking-demo/ground-truth-bev.mp4" aria-label="Bird’s-eye view of ground-truth tracks on the HD map"></video></figure>
+    </div>
+    <div class="tracking-legend">
+      <span><i class="vehicle-key"></i>Vehicles &amp; cycles</span>
+      <span><i class="pedestrian-key"></i>Pedestrians</span>
+      <span><i class="other-key"></i>Other actors</span>
+      <span><i class="ego-key"></i>Ego vehicle</span>
+    </div>
+    <div class="demo-controls">
+      <button type="button" class="demo-primary" id="tracking-play" disabled>▶ Play comparison</button>
+      <div class="demo-scrubber"><label class="sr-only" for="tracking-progress">Tracking position</label><input id="tracking-progress" type="range" min="0" max="8" value="0" step="0.1" disabled><span id="tracking-clock">0:00 / 0:08</span></div>
+    </div>
+    <p class="demo-status" id="tracking-status" role="status">Loading comparison…</p>
+  </div>
+</section>
+
+<section class="container section" id="query-planning" hidden aria-labelledby="routing-title">
+  <h2 id="routing-title">Query Planning</h2>
+  <p class="section-intro">Select a query to inspect its required evidence, actor roles, and routed pathway.</p>
+  <div class="routing-layout">
+    <div class="routing-queries" id="routing-query-list" role="group" aria-label="Scenario queries"></div>
+    <div class="routing-plan" id="routing-planner">
+      <div class="routing-card">
+        <div class="routing-query-head">
+          <span class="routing-eyebrow">Selected query</span>
+          <p class="routing-selected-query" id="routing-selected-query">Loading…</p>
+        </div>
+        <div class="routing-block">
+          <div class="routing-block-head">
+            <h4>Required evidence</h4>
+            <span class="routing-modality" id="routing-modality"></span>
+          </div>
+          <div class="routing-evidence-box">
+            <div class="routing-cues" id="routing-cues"></div>
+            <p id="routing-evidence">Loading…</p>
+          </div>
+        </div>
+        <div class="routing-block">
+          <h4>Actor roles</h4>
+          <div class="routing-roles">
+            <div class="routing-role-item">
+              <span>Referred actor</span>
+              <strong id="routing-referred">—</strong>
+            </div>
+            <div class="routing-role-item" id="routing-related-box">
+              <span>Related actor</span>
+              <strong id="routing-related">None</strong>
+            </div>
+          </div>
+        </div>
+        <div class="routing-block routing-decision">
+          <h4>Assigned pathway</h4>
+          <div class="routing-destinations">
+            <div data-routing-destination="symbolic"><strong>Symbolic matching</strong><span>Tracks + HD map</span></div>
+            <div data-routing-destination="visual"><strong>Visual reasoning</strong><span>Camera footage</span></div>
+          </div>
+          <span id="routing-path" class="sr-only">Symbolic matching</span>
+          <a class="routing-jump-link" id="routing-jump" href="#walkthrough">Open full Symbolic Matching walkthrough ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="routing-status" class="chart-caption" role="status"></p>
+</section>
+
+<section class="container section walkthrough-section" id="walkthrough" hidden aria-labelledby="walkthrough-title">
+  <h2 id="walkthrough-title">Symbolic Matching</h2>
+  <p class="section-intro">Decomposes structured queries into logical combinations of 33 deterministic primitives over 3D tracks and HD maps, with optional BEV verification.</p>
+
+  <div class="atomic-library" id="atomic-library">
+    <h3>Atomic function library</h3>
+    <div class="atomic-groups" role="group" aria-label="Atomic function categories">
+      <button type="button" data-atomic-group="motion" aria-pressed="false">Actor motion</button>
+      <button type="button" data-atomic-group="map" aria-pressed="true">Map context</button>
+      <button type="button" data-atomic-group="position" aria-pressed="false">Spatial relations</button>
+      <button type="button" data-atomic-group="interaction" aria-pressed="false">Interactions</button>
+    </div>
+    <div class="atomic-explorer">
+      <ul id="atomic-functions" aria-label="Functions in selected category"></ul>
+      <div class="atomic-definition" aria-live="polite">
+        <p id="atomic-description">Actor footprint overlaps drivable road geometry.</p>
+        <dl>
+          <div><dt>Inputs</dt><dd id="atomic-inputs">Tracked 3D actor footprint and HD map drivable-road polygons.</dd></div>
+          <div><dt>Output</dt><dd id="atomic-output">Timestamps where the actor overlaps drivable road.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="chart-caption" id="atomic-status" role="status"></p>
+  </div>
+
+  <div class="symbolic-evaluation">
+    <h3>Two-stage track evaluation</h3>
+    <div class="execution-stages">
+      <section class="execution-node">
+        <h4>A. Actor-level matching</h4>
+        <svg class="execution-sketch" viewBox="0 0 320 84" role="img" aria-label="Filter each actor track by unary constraints">
+          <path d="M18 24H302 M18 62H302" stroke="#dbe3e9" stroke-width="2"/>
+          <path d="M25 24H295" stroke="#97aaba" stroke-width="8" stroke-linecap="round"/>
+          <path d="M78 62H150 M184 62H260" stroke="#397ba6" stroke-width="8" stroke-linecap="round"/>
+          <path d="M78 33V52 M150 33V52 M184 33V52 M260 33V52" stroke="#b9cad7" stroke-dasharray="3 4"/>
+        </svg>
+        <p>Evaluates unary primitives on each candidate track to collect qualifying timestamps.</p>
+      </section>
+      <span class="execution-arrow" aria-hidden="true">→</span>
+      <section class="execution-node">
+        <h4>B. Relational &amp; count alignment</h4>
+        <svg class="execution-sketch" viewBox="0 0 320 84" role="img" aria-label="Align qualifying intervals at shared timestamps">
+          <path d="M18 18H302 M18 44H302 M18 70H302" stroke="#dbe3e9" stroke-width="2"/>
+          <rect x="126" y="8" width="90" height="70" fill="#e4f0eb"/>
+          <path d="M62 18H216 M126 44H280" stroke="#397ba6" stroke-width="8" stroke-linecap="round"/>
+          <path d="M126 70H216" stroke="#37836b" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <p>Intersects shared timestamps for relational primitives and enforces minimum actor count.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="scenario-picker-wrap">
+    <h3 class="picker-heading">Scenario walkthrough</h3>
+    <div class="scenario-bar" id="symbolic-scenario-bar" role="group" aria-label="Symbolic scenario walkthroughs"></div>
+  </div>
+
+  <div class="walkthrough" id="demo-player" data-stage="0">
+    <div class="flow-rail" role="group" aria-label="Symbolic pipeline stages">
+      <button type="button" data-step="0" aria-current="step">01 · Plan &amp; grounded result</button>
+      <button type="button" data-step="1">02 · BEV verification</button>
+    </div>
+    <div class="demo-workspace">
+      <div class="stage-content">
+        <article class="stage-panel" data-panel="0">
+          <h3>Symbolic query plan</h3>
+          <p class="symbolic-query" id="symbolic-query-text"></p>
+          <div class="decomposition" id="symbolic-decomposition"></div>
+          <div class="symbolic-exec-box">
+            <div class="result-meta">
+              <div><strong id="symbolic-result-camera">front camera</strong><span>Camera view</span></div>
+              <div><strong id="symbolic-result-mode">Accepted</strong><span>BEV verification</span></div>
+            </div>
+            <p class="symbolic-exec-note" id="symbolic-exec-summary"></p>
+          </div>
+        </article>
+
+        <article class="stage-panel" data-panel="1" hidden>
+          <h3>BEV verification</h3>
+          <p class="stage-description" id="symbolic-bev-note"></p>
+          <div class="review-response" id="bev-review-card" hidden>
+            <div class="review-head">
+              <span>Verifier reasoning</span>
+              <strong class="review-verdict" id="review-verdict">ANSWER: YES</strong>
+            </div>
+            <p id="review-text"></p>
+          </div>
+        </article>
+      </div>
+
+      <figure class="demo-media">
+        <div class="media-heading"><span id="media-title"></span></div>
+        <div id="bev-comparison" hidden>
+          <div class="bev-pair">
+            <strong class="bev-col-title">Full BEV</strong>
+            <span class="bev-col-spacer" aria-hidden="true"></span>
+            <strong class="bev-col-title">Masked BEV</strong>
+            <video id="bev-full-video" muted playsinline preload="none" aria-label="Full BEV with all actors"></video>
+            <span class="mask-arrow" aria-hidden="true">→</span>
+            <video id="bev-masked-video" muted playsinline preload="none" aria-label="Masked BEV with ego and context actors masked out"></video>
+          </div>
+          <div class="comparison-controls">
+            <button type="button" id="compare-play">▶ Play both</button>
+            <label for="compare-progress" class="sr-only">Synchronized BEV position</label>
+            <input id="compare-progress" type="range" min="0" max="5.0" step="0.01" value="0">
+            <span id="compare-clock">0.0 / 5.0 s</span>
+          </div>
+          <div class="bev-legend" id="bev-legend"></div>
+        </div>
+        <div class="video-viewport"><video id="demo-video" controls muted loop playsinline preload="metadata" aria-label="Mined driving scenario clip"></video></div>
+        <figcaption id="media-caption"></figcaption>
+      </figure>
+    </div>
+    <p class="demo-status" id="demo-status" role="status">Loading example…</p>
+  </div>
+</section>
+
+<section class="container section walkthrough-section" id="visual-walkthrough" hidden aria-labelledby="visual-title">
+  <h2 id="visual-title">Visual Reasoning</h2>
+  <p class="section-intro">Selects target cameras, evaluates 5-second sliding windows with a VLM, and grounds participating actors to 3D tracks.</p>
+
+  <div class="scenario-picker-wrap">
+    <h3 class="picker-heading">Scenario walkthrough</h3>
+    <div class="scenario-bar" id="visual-scenario-bar" role="group" aria-label="Visual reasoning scenario walkthroughs"></div>
+  </div>
+
+  <div class="walkthrough" id="visual-player" data-vstage="0">
+    <div class="flow-rail" role="group" aria-label="Visual pipeline stages">
+      <button type="button" data-vstep="0" aria-current="step">01 · Visual plan</button>
+      <button type="button" data-vstep="1">02 · Camera windows</button>
+      <button type="button" data-vstep="2">03 · Event detection</button>
+      <button type="button" data-vstep="3">04 · Grounded result</button>
+    </div>
+    <div class="demo-workspace">
+      <div class="stage-content">
+        <h3 id="visual-heading">Visual query plan</h3>
+        <p class="stage-description" id="visual-description"></p>
+        <p id="visual-query" class="symbolic-query"></p>
+        <div id="visual-detail"></div>
+      </div>
+      <div class="visual-evidence">
+        <div class="media-heading"><strong id="visual-media-title"></strong></div>
+        <div id="visual-plan">
+          <div class="visual-plan-card">
+            <h4>Camera scope</h4>
+            <p id="visual-plan-scope"></p>
+            <span id="visual-plan-scope-reason"></span>
+          </div>
+          <div class="visual-plan-card">
+            <h4>Target actors</h4>
+            <p id="visual-plan-actors"></p>
+          </div>
+        </div>
+        <div id="visual-cameras" hidden></div>
+        <div id="visual-preview-box" hidden>
+          <img id="visual-preview-img" src="assets/visual-demo/ring_front_center.jpg" alt="Representative camera frame">
+        </div>
+        <figure id="visual-footage" hidden>
+          <video id="visual-video" controls muted loop playsinline preload="metadata" aria-label="Grounded 20 fps scenario clip"></video>
+        </figure>
+        <p class="visual-caption" id="visual-caption"></p>
+      </div>
+    </div>
+    <p class="demo-status" id="visual-status" role="status">Loading visual example…</p>
+  </div>
+</section>
+
+<section class="container section" id="visual-models" aria-labelledby="models-title">
+  <h2 id="models-title">Visual Reasoning Model Comparison</h2>
+  <p class="section-intro">Commercial and open-source VLMs evaluated on the 238 validation queries routed to visual reasoning.</p>
+  <div class="model-comparison">
+    <div class="model-legend" id="model-legend" aria-label="Visual models"></div>
+    <div class="model-chart-scroll" role="region" aria-label="Visual model performance chart" tabindex="0">
+      <svg id="model-chart" viewBox="0 0 960 400" role="group" aria-labelledby="model-svg-title model-svg-description">
+        <title id="model-svg-title">Visual reasoning model performance across four retrieval metrics</title>
+        <desc id="model-svg-description">Grouped bar charts comparing Gemini-3.8-Flash, Claude-Sonnet-5.5, GPT-6-Sol, Qwen3.5-4B, and Qwen3.5-27B on HOTA-Temporal, HOTA-Track, Timestamp BA, and Log BA across the 238 visual-reasoning validation queries.</desc>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "motion",
+    "label": "Actor motion",
+    "functions": [
+      {
+        "name": "mobile",
+        "label": "mobile",
+        "description": "Actor moves within a specified speed range.",
+        "inputs": "Tracked 3D actor trajectory and optional speed bounds.",
+        "output": "Timestamps where actor speed satisfies the motion bounds."
+      },
+      {
+        "name": "acceleration",
+        "label": "acceleration",
+        "description": "Actor forward acceleration exceeds a positive threshold.",
+        "inputs": "Tracked 3D actor trajectory and minimum acceleration threshold.",
+        "output": "Timestamps belonging to sustained forward acceleration runs."
+      },
+      {
+        "name": "braking",
+        "label": "braking",
+        "description": "Actor deceleration magnitude exceeds a braking threshold.",
+        "inputs": "Tracked 3D actor trajectory and minimum deceleration threshold.",
+        "output": "Timestamps belonging to sustained braking deceleration runs."
+      },
+      {
+        "name": "turning_left",
+        "label": "turning left",
+        "description": "Actor path accumulates a leftward heading rotation across an intersection.",
+        "inputs": "Tracked 3D actor trajectory, intersection map, and minimum turn angle.",
+        "output": "Timestamps spanning a leftward turn maneuver."
+      },
+      {
+        "name": "turning_right",
+        "label": "turning right",
+        "description": "Actor path accumulates a rightward heading rotation across an intersection.",
+        "inputs": "Tracked 3D actor trajectory, intersection map, and minimum turn angle.",
+        "output": "Timestamps spanning a rightward turn maneuver."
+      },
+      {
+        "name": "u_turn",
+        "label": "u turn",
+        "description": "Vehicle completes a compact heading reversal.",
+        "inputs": "Tracked 3D vehicle trajectory, heading-change, and path-length thresholds.",
+        "output": "Timestamps spanning a U-turn heading reversal."
+      },
+      {
+        "name": "left_lane_change",
+        "label": "left lane change",
+        "description": "Actor shifts laterally into an adjacent left lane with forward progress.",
+        "inputs": "Tracked 3D actor trajectory and lateral/forward displacement thresholds.",
+        "output": "Timestamps spanning a leftward lane change."
+      },
+      {
+        "name": "right_lane_change",
+        "label": "right lane change",
+        "description": "Actor shifts laterally into an adjacent right lane with forward progress.",
+        "inputs": "Tracked 3D actor trajectory and lateral/forward displacement thresholds.",
+        "output": "Timestamps spanning a rightward lane change."
+      },
+      {
+        "name": "nudge_left",
+        "label": "nudge left",
+        "description": "Actor makes a small leftward lateral offset while moving forward.",
+        "inputs": "Tracked 3D actor trajectory and lateral/forward offset bounds.",
+        "output": "Timestamps spanning a small leftward lateral maneuver."
+      },
+      {
+        "name": "nudge_right",
+        "label": "nudge right",
+        "description": "Actor makes a small rightward lateral offset while moving forward.",
+        "inputs": "Tracked 3D actor trajectory and lateral/forward offset bounds.",
+        "output": "Timestamps spanning a small rightward lateral maneuver."
+      },
+      {
+        "name": "stopped",
+        "label": "stopped",
+        "description": "Actor speed remains below the stop threshold.",
+        "inputs": "Tracked 3D actor trajectory and maximum stop-speed bound.",
+        "output": "Timestamps where actor speed stays below the stop threshold."
+      },
+      {
+        "name": "parked",
+        "label": "parked",
+        "description": "Actor remains within a minimal net displacement over the evaluated window.",
+        "inputs": "Tracked 3D actor trajectory and maximum displacement threshold.",
+        "output": "Timestamps where net displacement does not exceed the stationary limit."
+      }
+    ]
+  },
+  {
+    "id": "map",
+    "label": "Map context",
+    "functions": [
+      {
+        "name": "near_intersection",
+        "label": "near intersection",
+        "description": "Actor lies within a specified distance of a mapped intersection.",
+        "inputs": "Tracked 3D actor trajectory, HD map intersection polygons, and distance bound.",
+        "output": "Timestamps where the actor is within range of an intersection."
+      },
+      {
+        "name": "at_crosswalk",
+        "label": "at crosswalk",
+        "description": "Actor overlaps or borders a mapped pedestrian crosswalk.",
+        "inputs": "Tracked 3D actor footprint and HD map crosswalk polygons.",
+        "output": "Timestamps where the actor occupies a crosswalk zone."
+      },
+      {
+        "name": "near_crosswalk",
+        "label": "near crosswalk",
+        "description": "Actor lies within a specified distance of a mapped crosswalk.",
+        "inputs": "Tracked 3D actor trajectory, HD map crosswalk polygons, and distance bound.",
+        "output": "Timestamps where the actor is within range of a crosswalk."
+      },
+      {
+        "name": "on_intersection",
+        "label": "on intersection",
+        "description": "Actor footprint overlaps a mapped intersection polygon.",
+        "inputs": "Tracked 3D actor footprint and HD map intersection polygons.",
+        "output": "Timestamps where the actor overlaps an intersection."
+      },
+      {
+        "name": "in_bike_lane",
+        "label": "in bike lane",
+        "description": "Actor footprint overlaps a mapped bike lane.",
+        "inputs": "Tracked 3D actor footprint and HD map bike-lane polygons.",
+        "output": "Timestamps where the actor overlaps a bike lane."
+      },
+      {
+        "name": "in_bus_lane",
+        "label": "in bus lane",
+        "description": "Actor footprint overlaps a mapped bus lane.",
+        "inputs": "Tracked 3D actor footprint and HD map bus-lane polygons.",
+        "output": "Timestamps where the actor overlaps a bus lane."
+      },
+      {
+        "name": "in_vehicle_lane",
+        "label": "in vehicle lane",
+        "description": "Actor footprint overlaps a mapped vehicle lane.",
+        "inputs": "Tracked 3D actor footprint and HD map vehicle-lane polygons.",
+        "output": "Timestamps where the actor overlaps a vehicle lane."
+      },
+      {
+        "name": "on_road",
+        "label": "on road",
+        "description": "Actor footprint overlaps drivable road geometry.",
+        "inputs": "Tracked 3D actor footprint and HD map drivable-road polygons.",
+        "output": "Timestamps where the actor overlaps drivable road."
+      }
+    ]
+  },
+  {
+    "id": "position",
+    "label": "Spatial relations",
+    "functions": [
+      {
+        "name": "same_lane",
+        "label": "same lane",
+        "description": "Two actors occupy the same heading-aligned lane corridor.",
+        "inputs": "Two 3D actor trajectories, road-corridor masks, and lateral offset bounds.",
+        "output": "Shared timestamps where both actors share a common lane corridor."
+      },
+      {
+        "name": "in_front_of",
+        "label": "in front of",
+        "description": "Target actor is positioned ahead of the reference actor.",
+        "inputs": "Reference and target 3D trajectories with longitudinal and lateral bounds.",
+        "output": "Shared timestamps where the target lies within the forward zone."
+      },
+      {
+        "name": "behind",
+        "label": "behind",
+        "description": "Target actor is positioned behind the reference actor.",
+        "inputs": "Reference and target 3D trajectories with longitudinal and lateral bounds.",
+        "output": "Shared timestamps where the target lies within the rear zone."
+      },
+      {
+        "name": "second_in_front_of",
+        "label": "second in front of",
+        "description": "Target actor ranks second ahead of the reference actor along the lane.",
+        "inputs": "Reference and target 3D trajectories with longitudinal/lateral bounds.",
+        "output": "Shared timestamps where the target is the second actor ahead."
+      },
+      {
+        "name": "second_behind",
+        "label": "second behind",
+        "description": "Target actor ranks second behind the reference actor along the lane.",
+        "inputs": "Reference and target 3D trajectories with longitudinal/lateral bounds.",
+        "output": "Shared timestamps where the target is the second actor behind."
+      },
+      {
+        "name": "on_left",
+        "label": "on left",
+        "description": "Target actor lies within the left-side spatial margin of the reference actor.",
+        "inputs": "Reference and target 3D trajectories with lateral and longitudinal margins.",
+        "output": "Shared timestamps where the target occupies the left lateral band."
+      },
+      {
+        "name": "on_right",
+        "label": "on right",
+        "description": "Target actor lies within the right-side spatial margin of the reference actor.",
+        "inputs": "Reference and target 3D trajectories with lateral and longitudinal margins.",
+        "output": "Shared timestamps where the target occupies the right lateral band."
+      },
+      {
+        "name": "in_range",
+        "label": "in range",
+        "description": "Two actors lie within a specified Euclidean distance interval.",
+        "inputs": "Reference and target 3D trajectories with minimum and maximum distance bounds.",
+        "output": "Shared timestamps where pairwise distance satisfies the range bounds."
+      }
+    ]
+  },
+  {
+    "id": "interaction",
+    "label": "Interactions",
+    "functions": [
+      {
+        "name": "approaching",
+        "label": "approaching",
+        "description": "Target actor reduces its center-to-center distance to the reference actor.",
+        "inputs": "Reference and target 3D trajectories and minimum closing-distance threshold.",
+        "output": "Shared timestamps over which the target closes distance to the reference."
+      },
+      {
+        "name": "overtake_on_left",
+        "label": "overtake on left",
+        "description": "Target actor passes the reference actor along its left side in a similar heading.",
+        "inputs": "Reference and target 3D trajectories and left lateral-band bounds.",
+        "output": "Shared timestamps spanning a left-side overtaking maneuver."
+      },
+      {
+        "name": "overtake_on_right",
+        "label": "overtake on right",
+        "description": "Target actor passes the reference actor along its right side in a similar heading.",
+        "inputs": "Reference and target 3D trajectories and right lateral-band bounds.",
+        "output": "Shared timestamps spanning a right-side overtaking maneuver."
+      },
+      {
+        "name": "opposite_direction",
+        "label": "opposite direction",
+        "description": "Two moving actors travel in opposing directions.",
+        "inputs": "Two 3D actor trajectories, minimum displacement, and cosine-similarity bound.",
+        "output": "Shared timestamps where the two actors move in opposite headings."
+      },
+      {
+        "name": "post_encroachment",
+        "label": "post encroachment",
+        "description": "Two actors traverse a shared spatial conflict zone within a short time gap.",
+        "inputs": "Two 3D actor trajectories, post-encroachment time threshold, and spatial tolerance.",
+        "output": "Shared timestamps of sequential passage through the conflict zone."
+      }
+    ]
+  }
+]

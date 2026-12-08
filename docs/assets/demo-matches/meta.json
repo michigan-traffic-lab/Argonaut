@@ -1,0 +1,37 @@
+{
+  "turn_left_2": {
+    "prompt": "passenger vehicle turning left at intersection",
+    "log_id": "ecbe6def-7560-352c-8822-b2b92613e1e4",
+    "camera": "ring_rear_left"
+  },
+  "turn_left_3": {
+    "prompt": "passenger vehicle turning left at intersection",
+    "log_id": "f4c94798-4d77-36ab-bdc5-c1194e5e7aff",
+    "camera": "ring_front_center"
+  },
+  "stop_sign_1": {
+    "prompt": "active vehicle at stop sign",
+    "log_id": "7dbc2eac-5871-3480-b322-246e03d954d2",
+    "camera": "ring_front_center"
+  },
+  "stop_sign_2": {
+    "prompt": "active vehicle at stop sign",
+    "log_id": "ba67827f-6b99-3d2a-96ab-7c829eb999bb",
+    "camera": "ring_front_left"
+  },
+  "box_truck_3": {
+    "prompt": "box truck braking in front of ego vehicle",
+    "log_id": "7de2e535-81df-3d5f-a5ca-62e4b940eb54",
+    "camera": "ring_front_center"
+  },
+  "dog_2": {
+    "prompt": "dog near pedestrian",
+    "log_id": "858d739b-a0ba-35aa-bafc-4f7988bcad17",
+    "camera": "ring_front_left"
+  },
+  "dog_3": {
+    "prompt": "dog near pedestrian",
+    "log_id": "a33a44fb-6008-3dc2-b7c5-2d27b70741e8",
+    "camera": "ring_side_left"
+  }
+}

@@ -1,0 +1,58 @@
+.routing-layout { display: grid; grid-template-columns: .8fr 1.25fr; gap: 32px; align-items: start; }
+.routing-queries { display: flex; flex-direction: column; }
+.routing-queries button { text-align: left; color: #495764; background: #fff; border: 0; border-bottom: 1px solid #e2e7eb; border-left: 3px solid transparent; padding: 15px 14px; font-size: 16px; line-height: 1.55; }
+.routing-queries button[aria-pressed="true"] { color: #205a91; background: #f5f8fb; border-left-color: #205a91; }
+.routing-queries button:hover { background: #fafbfc; }
+.routing-plan { min-width: 0; }
+.routing-request { padding: 15px 20px; background: #f5f7f9; border-left: 2px solid #bbc9d5; }
+.routing-request>span { font-size: 12px; color: #687b8b; }.routing-request p { font-size: 18px; margin: 4px 0 0; line-height: 1.6; }
+.routing-handoff { color: #8296a7; font-size: 23px; padding-left: 35px; line-height: 1.7; }
+.routing-agent { border: 1px solid #d8e1e8; border-top: 3px solid #205a91; padding: 22px; }
+.routing-agent-heading { display: flex; align-items: center; gap: 14px; }
+.routing-gpt-logo { display: block; width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.routing-agent-heading h3 { font-size: 22px; margin: 0; }.routing-agent-heading p { font-size: 13px; color: #677887; margin: 4px 0 0; line-height: 1.5; }
+.routing-progress { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 22px 0; counter-reset: plan-step; }
+.routing-progress li { counter-increment: plan-step; padding: 8px 0; border-bottom: 2px solid #e1e7ec; color: #798a98; font-size: 13px; }
+.routing-progress li::before { content: counter(plan-step) '. '; }.routing-progress li.done { color: #205a91; border-color: #205a91; }.routing-progress li.active { font-weight: 600; }
+.routing-plan dl { margin: 0; }.routing-plan dl>div { margin-bottom: 15px; }
+.routing-plan dt, .routing-agent h4 { font-size: 14px; color: #677785; margin: 0 0 4px; font-weight: 400; }.routing-plan dd { margin: 0; font-size: 17px; line-height: 1.6; color: #34414e; }
+.routing-built-plan { padding: 17px 0 0; border-top: 1px solid #e5eaee; }.routing-built-plan>p { font-size: 17px; line-height: 1.65; margin: 0 0 12px; }
+.routing-operations { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }.routing-operations:empty { display: none; }.routing-operations code { font-size: 13px; color: #3c617e; padding: 3px 7px; background: #f2f6f9; overflow-wrap: anywhere; }
+.routing-decision { padding-top: 15px; border-top: 1px solid #e5eaee; }
+.routing-destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+.routing-destinations>div { display: grid; grid-template-columns: 18px 1fr; column-gap: 5px; border-left: 2px solid #e1e7ec; padding-left: 10px; color: #7e8d99; }
+.routing-destinations strong { font-size: 16px; font-weight: 400; }.routing-destinations>div>span:last-child { grid-column: 2; font-size: 12px; }
+.routing-route-mark { visibility: hidden; }.routing-destinations>div.selected { color: #205a91; border-color: #205a91; }.routing-destinations>div.selected strong { font-weight: 600; }.routing-destinations>div.selected .routing-route-mark { visibility: visible; }
+.routing-decision>a { font-size: 15px; }
+[data-planning-output] { opacity: 1; }
+@media(max-width:800px) { .routing-layout { grid-template-columns: 1fr; gap: 24px; }.routing-queries { display: grid; grid-template-columns: 1fr 1fr; }.routing-queries button { padding: 12px; }.routing-agent { padding: 18px; } }
+@media(max-width:450px) { .routing-queries { grid-template-columns: 1fr; }.routing-agent { padding: 16px; }.routing-agent-heading h3 { font-size: 20px; }.routing-progress { gap: 8px; }.routing-progress li { font-size: 12px; }.routing-destinations { gap: 8px; }.routing-destinations strong { font-size: 15px; } }
+@media(prefers-reduced-motion:reduce) { [data-planning-output] { transition: none; } }
+
+.routing-interpretation dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.routing-interpretation dl>div:first-child { grid-column: 1 / -1; }
+@media(max-width:450px) { .routing-interpretation dl { grid-template-columns: 1fr; } }
+/* Keep the router aligned with the query list as its content changes. */
+@media(min-width:801px) {
+  .routing-layout { align-items: stretch; }
+  .routing-plan { display: flex; min-width: 0; }
+  .routing-agent { flex: 1; display: flex; flex-direction: column; padding: 20px 22px; }
+  .routing-progress { margin: 14px 0 16px; }
+  .routing-plan dl>div { margin-bottom: 10px; }
+  .routing-interpretation { flex: 1; min-height: 0; }
+  .routing-interpretation dl { display: block; }
+  .routing-decision { flex-shrink: 0; margin-top: 14px; }
+}
+@media(max-width:800px) {
+  .routing-agent { display: flex; flex-direction: column; min-height: 410px; }
+  .routing-interpretation { min-height: 190px; flex: 1; }
+  .routing-decision { margin-top: 16px; }
+}
+.routing-plan-spec { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; padding-top: 12px; border-top: 1px solid #edf1f5; }
+.plan-spec-row { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 10px; align-items: baseline; }
+.plan-spec-label { font-size: 13px; color: #677785; }
+.plan-spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-chip { font-size: 13px; padding: 3px 9px; border-radius: 3px; background: #f1f5f9; color: #2b455d; border: 1px solid #dce5ee; }
+.plan-chip.chip-symbolic { background: #edf3f8; border-color: #c7d9ea; color: #205a91; }
+.plan-chip.chip-visual { background: #f9f2ec; border-color: #e7d1be; color: #8b4f27; }
+@media(max-width:450px) { .plan-spec-row { grid-template-columns: 1fr; gap: 4px; } }
